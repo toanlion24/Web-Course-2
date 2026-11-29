@@ -14,6 +14,7 @@ You do not need JavaScript. Every template includes readable HTML, CSS, and SVG 
 - [Open the Figma designs](https://www.figma.com/design/drbmiIkNChFV6Su5QRFrvJ): desktop and mobile frames for all five templates.
 - [Download all five templates](dist/downloads/5-portfolio-html-css.zip).
 - [Browse the collection source](dist/index.html).
+- [Download the complete English Word handbook](docs/Portfolio_Student_Handbook_EN.docx): eleven tasks, macOS and Windows setup, assessment, and a worked example for ToKyo.
 
 To work offline, download and unzip a template, then open its **index.html** in a browser. You do not need Node.js or an Internet connection to edit a template.
 
