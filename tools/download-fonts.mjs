@@ -24,4 +24,4 @@ for (const folder of ['assets/fonts', ...data.map(d => `${d.slug}/assets/fonts`)
   fs.writeFileSync(path.join(target, 'fonts.css'), local);
   for (const [name, buffer] of files) fs.writeFileSync(path.join(target, name), buffer);
 }
-console.log(`Đã lưu ${files.length - 3} font và 3 giấy phép OFL vào từng mẫu.`);
+console.log(`Saved ${files.length - 3} fonts and three OFL licenses in each template.`);

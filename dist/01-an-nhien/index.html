@@ -1,104 +1,310 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio mẫu của An Nhiên: giới thiệu bản thân, kỹ năng, dự án và hành trình học tập. Mẫu HTML CSS cho học sinh.">
-  <meta name="theme-color" content="#f8f7fc">
-  <title>An Nhiên | Portfolio</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body id="dau-trang">
-  <a class="skip-link" href="#noi-dung">Chuyển đến nội dung chính</a>
-  <header class="site-header">
-    <nav class="nav container" aria-label="Điều hướng chính">
-      <a class="brand" href="#dau-trang" aria-label="An Nhiên — về đầu trang">an nhiên.</a>
-      <div class="nav-links"><a href="#gioi-thieu">Về mình</a><a href="#du-an">Dự án</a><a href="#lien-he">Liên hệ</a></div>
-    </nav>
-  </header>
-  <main id="noi-dung">
-    <!-- HERO: thay tên, câu giới thiệu và chân dung bằng nội dung của em. -->
-    <section class="hero container" aria-labelledby="hero-title">
-      <div>
-        <p class="eyebrow">XIN CHÀO, MÌNH LÀ AN NHIÊN</p>
-        <h1 id="hero-title">Những điều nhỏ.<br><em>Ước mơ lớn.</em></h1>
-        <p class="intro">Một học sinh thích đọc sách, vẽ những điều dễ thương và biến ý tưởng thành trang web.</p>
-        <div class="actions"><a class="button" href="#du-an">Khám phá dự án</a><a class="button secondary" href="#gioi-thieu">Làm quen với mình</a></div>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An example portfolio for Alex: an introduction, skills, projects, and a learning journey. An editable HTML and CSS student template."
+    />
+    <meta name="theme-color" content="#f8f7fc" />
+    <title>Alex | Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Alex — back to top">Alex.</a>
+        <div class="nav-links">
+          <a href="#about">About Me</a><a href="#projects">Projects</a
+          ><a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main-content">
+      <!-- HERO: change the name, introduction, and portrait to make this page yours. -->
+      <section class="hero container" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">HELLO, I'M ALEX</p>
+          <h1 id="hero-title">Small things.<br /><em>Big dreams.</em></h1>
+          <p class="intro">
+            A student who enjoys reading, drawing friendly characters, and turning ideas into
+            websites.
+          </p>
+          <div class="actions">
+            <a class="button" href="#projects">Explore My Projects</a
+            ><a class="button secondary" href="#about">About Me</a>
+          </div>
+        </div>
+        <figure class="hero-art">
+          <div role="img" aria-label="Illustrated portrait of Alex">
+            <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+              <rect width="800" height="600" fill="#e9e1fa" />
+              <circle cx="400" cy="285" r="210" fill="#e9e1fa" />
+              <path d="M175 600v-88c0-115 98-171 225-171s225 56 225 171v88" fill="#7354bb" />
+              <path d="M354 327v70q46 35 92 0v-70" fill="#d99774" />
+              <ellipse cx="400" cy="244" rx="110" ry="130" fill="#f2ba91" />
+              <path
+                d="M290 245q-42-177 113-176 148 6 108 191l-34-105q-80 66-168 25Z"
+                fill="#2c303b"
+              />
+              <ellipse cx="360" cy="248" rx="7" ry="10" fill="#2c303b" />
+              <ellipse cx="442" cy="248" rx="7" ry="10" fill="#2c303b" />
+              <path
+                d="M371 295q29 24 59 0"
+                fill="none"
+                stroke="#874b3d"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+              <path
+                d="m330 422 70 63 70-63"
+                fill="none"
+                stroke="#fff"
+                stroke-width="8"
+                opacity=".8"
+              />
+              <circle cx="143" cy="159" r="27" fill="#efbd76" />
+              <path d="m647 296 10 31 32 1-26 20 9 30-25-18-26 18 10-30-26-20 32-1Z" fill="#fff" />
+            </svg>
+          </div>
+          <figcaption>Learning something new every day.</figcaption>
+        </figure>
+      </section>
+
+      <!-- ABOUT: replace this example with your own story. -->
+      <section class="section about container" id="about" aria-labelledby="about-title">
+        <div>
+          <p class="eyebrow">A LITTLE ABOUT ME</p>
+          <h2 id="about-title">Growing through curiosity.</h2>
+        </div>
+        <div>
+          <p>
+            I believe a small idea can bring a little joy. After school, I like reading stories,
+            collecting interesting observations, and trying a new design. This is my space to share
+            what I am learning and creating.
+          </p>
+          <h3>Skills I Am Practicing</h3>
+          <ul class="tags">
+            <li>Learning HTML</li>
+            <li>CSS and Color</li>
+            <li>Creative Writing</li>
+            <li>Teamwork</li>
+          </ul>
+        </div>
+      </section>
+      <!-- PROJECTS: details and summary open content using HTML only. No JavaScript is needed. -->
+      <section class="section container" id="projects" aria-labelledby="work-title">
+        <div class="section-heading">
+          <h2 id="work-title">A Few Small Projects</h2>
+          <p>Example ideas for a learning journey</p>
+        </div>
+        <div class="projects">
+          <!-- Project 1: replace the title, description, and artwork here. -->
+          <article class="project">
+            <div class="project-art" role="img" aria-label="Illustration for My Reading Corner">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="800"
+                height="600"
+                viewBox="0 0 800 600"
+              >
+                <rect width="800" height="600" fill="#e9e1fa" />
+                <ellipse cx="400" cy="505" rx="245" ry="24" fill="#15212b" opacity=".08" />
+                <rect
+                  x="180"
+                  y="158"
+                  width="142"
+                  height="318"
+                  rx="8"
+                  fill="#7354bb"
+                  transform="rotate(-9 180 158)"
+                />
+                <rect x="340" y="120" width="150" height="360" rx="8" fill="#f8bd86" />
+                <rect
+                  x="503"
+                  y="196"
+                  width="122"
+                  height="283"
+                  rx="8"
+                  fill="#456b68"
+                  transform="rotate(8 503 196)"
+                />
+                <path d="M371 161h88m-88 15h65m-65 253h88" stroke="#5d3625" stroke-width="6" />
+                <circle cx="414" cy="294" r="47" fill="#fff1cc" />
+                <path d="M390 302q24-61 48 0q-24 34-48 0" fill="#7354bb" />
+                <path d="M216 223v177m322-156 64 9" stroke="#fff" stroke-width="7" opacity=".7" />
+                <circle cx="657" cy="122" r="30" fill="#fff" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <p class="category">HTML · CSS</p>
+              <h3>My Reading Corner</h3>
+              <p>
+                A website about three favorite books, with cover illustrations, short introductions,
+                and personal recommendations.
+              </p>
+              <details>
+                <summary>Read About This Project</summary>
+                <p>
+                  <strong>Goal:</strong> A website about three favorite books, with cover
+                  illustrations, short introductions, and personal recommendations.
+                </p>
+                <p>
+                  <strong>Process:</strong> sketch the layout on paper, write the content in HTML,
+                  style it with CSS, and test it on a phone.
+                </p>
+                <p>
+                  <strong>What I learned:</strong> Learning HTML and how to explain an idea clearly.
+                </p>
+              </details>
+            </div>
+          </article>
+
+          <!-- Project 2: replace the title, description, and artwork here. -->
+          <article class="project">
+            <div class="project-art" role="img" aria-label="Illustration for A Colorful Week">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="800"
+                height="600"
+                viewBox="0 0 800 600"
+              >
+                <rect width="800" height="600" fill="#e9e1fa" />
+                <ellipse cx="400" cy="505" rx="245" ry="24" fill="#15212b" opacity=".08" />
+                <rect
+                  x="145"
+                  y="105"
+                  width="510"
+                  height="385"
+                  rx="20"
+                  fill="#fbfbff"
+                  stroke="#273948"
+                  stroke-width="3"
+                />
+                <path d="M145 185h510" stroke="#273948" stroke-width="3" />
+                <circle cx="181" cy="145" r="8" fill="#7354bb" />
+                <rect x="209" y="138" width="135" height="12" rx="6" fill="#273948" />
+                <path
+                  d="M247 212v244m102-244v244m102-244v244m102-244v244M172 280h455M172 361h455"
+                  stroke="#d9deeb"
+                  stroke-width="2"
+                />
+                <rect x="178" y="223" width="53" height="42" rx="5" fill="#7354bb" />
+                <rect x="266" y="301" width="68" height="43" rx="5" fill="#f6be82" />
+                <rect x="466" y="384" width="68" height="43" rx="5" fill="#86b9a7" />
+                <rect x="365" y="223" width="68" height="42" rx="5" fill="#b5a0e4" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <p class="category">DESIGN</p>
+              <h3>A Colorful Week</h3>
+              <p>
+                A visual weekly planner that makes room for schoolwork, reading, and the activities
+                I enjoy.
+              </p>
+              <details>
+                <summary>Read About This Project</summary>
+                <p>
+                  <strong>Goal:</strong> A visual weekly planner that makes room for schoolwork,
+                  reading, and the activities I enjoy.
+                </p>
+                <p>
+                  <strong>Process:</strong> sketch the layout on paper, write the content in HTML,
+                  style it with CSS, and test it on a phone.
+                </p>
+                <p>
+                  <strong>What I learned:</strong> CSS and Color and how to explain an idea clearly.
+                </p>
+              </details>
+            </div>
+          </article>
+
+          <!-- Project 3: replace the title, description, and artwork here. -->
+          <article class="project">
+            <div class="project-art" role="img" aria-label="Illustration for Our Class Website">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="800"
+                height="600"
+                viewBox="0 0 800 600"
+              >
+                <rect width="800" height="600" fill="#e9e1fa" />
+                <circle cx="655" cy="110" r="55" fill="#f5c959" />
+                <path d="M0 445q200-110 400 0t400 0v155H0" fill="#94bfa1" />
+                <rect x="210" y="240" width="380" height="250" fill="#fff6d8" />
+                <path d="m170 250 230-150 230 150" fill="#7354bb" />
+                <rect x="357" y="370" width="86" height="120" rx="40" fill="#597776" />
+                <g fill="#eab477">
+                  <rect x="250" y="285" width="54" height="54" />
+                  <rect x="373" y="285" width="54" height="54" />
+                  <rect x="496" y="285" width="54" height="54" />
+                </g>
+                <path d="M400 100V55h78v47h-78" fill="#ef8b72" />
+                <path d="M0 517h800" stroke="#6a9875" stroke-width="5" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <p class="category">HTML · CSS</p>
+              <h3>Our Class Website</h3>
+              <p>A class website with our story, shared guidelines, and memorable activities.</p>
+              <details>
+                <summary>Read About This Project</summary>
+                <p>
+                  <strong>Goal:</strong> A class website with our story, shared guidelines, and
+                  memorable activities.
+                </p>
+                <p>
+                  <strong>Process:</strong> sketch the layout on paper, write the content in HTML,
+                  style it with CSS, and test it on a phone.
+                </p>
+                <p>
+                  <strong>What I learned:</strong> Creative Writing and how to explain an idea
+                  clearly.
+                </p>
+              </details>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="section container" id="journey" aria-labelledby="journey-title">
+        <div class="section-heading">
+          <h2 id="journey-title">My Learning Journey</h2>
+          <p>Learning by making.</p>
+        </div>
+        <ol class="journey">
+          <li>
+            <h3>Start with Curiosity</h3>
+            <p>Find out how a website is put together.</p>
+          </li>
+          <li>
+            <h3>Learn by Making</h3>
+            <p>Write HTML and try different colors with CSS.</p>
+          </li>
+          <li>
+            <h3>Share and Improve</h3>
+            <p>Ask friends for feedback and improve one detail at a time.</p>
+          </li>
+        </ol>
+      </section>
+      <!-- CONTACT: example.com addresses are placeholders. Use an appropriate contact address before sharing. -->
+      <section class="contact container" id="contact" aria-labelledby="contact-title">
+        <div>
+          <p class="eyebrow">LET US SHARE IDEAS</p>
+          <h2 id="contact-title">Have an Idea to Share?</h2>
+          <p>I enjoy learning from others and working on creative projects together.</p>
+          <p class="demo-note">Example portfolio · Placeholder email</p>
+        </div>
+        <a class="button email" href="mailto:alex@example.com">alex@example.com</a>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <p>© 2026 Alex · A little space with plenty to explore.</p>
+        <a href="#top">Back to Top</a>
       </div>
-      <figure class="hero-art">
-        <div role="img" aria-label="Chân dung minh họa An Nhiên"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#e9e1fa"/><circle cx="400" cy="285" r="210" fill="#e9e1fa"/><path d="M175 600v-88c0-115 98-171 225-171s225 56 225 171v88" fill="#7354bb"/><path d="M354 327v70q46 35 92 0v-70" fill="#d99774"/><ellipse cx="400" cy="244" rx="110" ry="130" fill="#f2ba91"/><path d="M290 245q-42-177 113-176 148 6 108 191l-34-105q-80 66-168 25Z" fill="#2c303b"/><ellipse cx="360" cy="248" rx="7" ry="10" fill="#2c303b"/><ellipse cx="442" cy="248" rx="7" ry="10" fill="#2c303b"/><path d="M371 295q29 24 59 0" fill="none" stroke="#874b3d" stroke-width="6" stroke-linecap="round"/><path d="m330 422 70 63 70-63" fill="none" stroke="#fff" stroke-width="8" opacity=".8"/><circle cx="143" cy="159" r="27" fill="#efbd76"/><path d="m647 296 10 31 32 1-26 20 9 30-25-18-26 18 10-30-26-20 32-1Z" fill="#fff"/></svg></div>
-        <figcaption>Học một điều mới, mỗi ngày.</figcaption>
-      </figure>
-    </section>
-
-    <!-- GIỚI THIỆU: kể câu chuyện của chính em. -->
-    <section class="section about container" id="gioi-thieu" aria-labelledby="about-title">
-      <div><p class="eyebrow">MỘT CHÚT VỀ MÌNH</p><h2 id="about-title">Tò mò là cách mình lớn lên.</h2></div>
-      <div><p>Mình tin một ý tưởng nhỏ cũng có thể mang đến niềm vui. Sau giờ học, mình thường đọc truyện, ghi lại những điều thú vị và thử thiết kế một thứ mới. Đây là góc nhỏ lưu giữ những gì mình đang học và làm.</p><h3>Mình đang học & thực hành</h3><ul class="tags"><li>HTML cơ bản</li><li>CSS & màu sắc</li><li>Viết sáng tạo</li><li>Làm việc nhóm</li></ul></div>
-    </section>
-    <!-- DỰ ÁN: details/summary mở nội dung bằng HTML, không cần JavaScript. -->
-    <section class="section container" id="du-an" aria-labelledby="work-title">
-      <div class="section-heading"><h2 id="work-title">Một vài dự án nhỏ</h2><p>Ý tưởng mẫu cho hành trình học tập</p></div>
-      <div class="projects">
-        <!-- Dự án 1: thay tiêu đề, mô tả và hình minh họa tại đây. -->
-        <article class="project">
-          <div class="project-art" role="img" aria-label="Minh họa cho Góc sách của mình"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#e9e1fa"/><ellipse cx="400" cy="505" rx="245" ry="24" fill="#15212b" opacity=".08"/><rect x="180" y="158" width="142" height="318" rx="8" fill="#7354bb" transform="rotate(-9 180 158)"/><rect x="340" y="120" width="150" height="360" rx="8" fill="#f8bd86"/><rect x="503" y="196" width="122" height="283" rx="8" fill="#456b68" transform="rotate(8 503 196)"/><path d="M371 161h88m-88 15h65m-65 253h88" stroke="#5d3625" stroke-width="6"/><circle cx="414" cy="294" r="47" fill="#fff1cc"/><path d="M390 302q24-61 48 0q-24 34-48 0" fill="#7354bb"/><path d="M216 223v177m322-156 64 9" stroke="#fff" stroke-width="7" opacity=".7"/><circle cx="657" cy="122" r="30" fill="#fff"/></svg></div>
-          <div class="project-body">
-            <p class="category">HTML · CSS</p>
-            <h3>Góc sách của mình</h3>
-            <p>Một trang giới thiệu ba cuốn sách yêu thích, có bìa sách, lời giới thiệu và góc cảm nhận.</p>
-            <details>
-              <summary>Xem ý tưởng thực hiện</summary>
-              <p><strong>Mục tiêu:</strong> Một trang giới thiệu ba cuốn sách yêu thích, có bìa sách, lời giới thiệu và góc cảm nhận.</p>
-              <p><strong>Cách làm:</strong> phác thảo bố cục trên giấy, viết nội dung bằng HTML, dùng CSS để chỉnh màu và thử lại trên điện thoại.</p>
-              <p><strong>Điều học được:</strong> HTML cơ bản và cách trình bày một ý tưởng rõ ràng.</p>
-            </details>
-          </div>
-        </article>
-
-        <!-- Dự án 2: thay tiêu đề, mô tả và hình minh họa tại đây. -->
-        <article class="project">
-          <div class="project-art" role="img" aria-label="Minh họa cho Một tuần nhiều màu"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#e9e1fa"/><ellipse cx="400" cy="505" rx="245" ry="24" fill="#15212b" opacity=".08"/><rect x="145" y="105" width="510" height="385" rx="20" fill="#fbfbff" stroke="#273948" stroke-width="3"/><path d="M145 185h510" stroke="#273948" stroke-width="3"/><circle cx="181" cy="145" r="8" fill="#7354bb"/><rect x="209" y="138" width="135" height="12" rx="6" fill="#273948"/><path d="M247 212v244m102-244v244m102-244v244m102-244v244M172 280h455M172 361h455" stroke="#d9deeb" stroke-width="2"/><rect x="178" y="223" width="53" height="42" rx="5" fill="#7354bb"/><rect x="266" y="301" width="68" height="43" rx="5" fill="#f6be82"/><rect x="466" y="384" width="68" height="43" rx="5" fill="#86b9a7"/><rect x="365" y="223" width="68" height="42" rx="5" fill="#b5a0e4"/></svg></div>
-          <div class="project-body">
-            <p class="category">THIẾT KẾ</p>
-            <h3>Một tuần nhiều màu</h3>
-            <p>Thời khóa biểu trực quan giúp mình cân bằng việc học, đọc sách và các hoạt động yêu thích.</p>
-            <details>
-              <summary>Xem ý tưởng thực hiện</summary>
-              <p><strong>Mục tiêu:</strong> Thời khóa biểu trực quan giúp mình cân bằng việc học, đọc sách và các hoạt động yêu thích.</p>
-              <p><strong>Cách làm:</strong> phác thảo bố cục trên giấy, viết nội dung bằng HTML, dùng CSS để chỉnh màu và thử lại trên điện thoại.</p>
-              <p><strong>Điều học được:</strong> CSS & màu sắc và cách trình bày một ý tưởng rõ ràng.</p>
-            </details>
-          </div>
-        </article>
-
-        <!-- Dự án 3: thay tiêu đề, mô tả và hình minh họa tại đây. -->
-        <article class="project">
-          <div class="project-art" role="img" aria-label="Minh họa cho Lớp mình thật vui"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#e9e1fa"/><circle cx="655" cy="110" r="55" fill="#f5c959"/><path d="M0 445q200-110 400 0t400 0v155H0" fill="#94bfa1"/><rect x="210" y="240" width="380" height="250" fill="#fff6d8"/><path d="m170 250 230-150 230 150" fill="#7354bb"/><rect x="357" y="370" width="86" height="120" rx="40" fill="#597776"/><g fill="#eab477"><rect x="250" y="285" width="54" height="54"/><rect x="373" y="285" width="54" height="54"/><rect x="496" y="285" width="54" height="54"/></g><path d="M400 100V55h78v47h-78" fill="#ef8b72"/><path d="M0 517h800" stroke="#6a9875" stroke-width="5"/></svg></div>
-          <div class="project-body">
-            <p class="category">HTML · CSS</p>
-            <h3>Lớp mình thật vui</h3>
-            <p>Trang giới thiệu lớp với câu chuyện, nội quy và những hoạt động đáng nhớ.</p>
-            <details>
-              <summary>Xem ý tưởng thực hiện</summary>
-              <p><strong>Mục tiêu:</strong> Trang giới thiệu lớp với câu chuyện, nội quy và những hoạt động đáng nhớ.</p>
-              <p><strong>Cách làm:</strong> phác thảo bố cục trên giấy, viết nội dung bằng HTML, dùng CSS để chỉnh màu và thử lại trên điện thoại.</p>
-              <p><strong>Điều học được:</strong> Viết sáng tạo và cách trình bày một ý tưởng rõ ràng.</p>
-            </details>
-          </div>
-        </article></div>
-    </section>
-    <section class="section container" id="hanh-trinh" aria-labelledby="journey-title">
-      <div class="section-heading"><h2 id="journey-title">Hành trình của mình</h2><p>Học bằng cách tự tay làm.</p></div>
-      <ol class="journey"><li><h3>Bắt đầu từ tò mò</h3><p>Tìm hiểu cách một trang web được tạo ra.</p></li><li><h3>Tự tay thực hành</h3><p>Viết HTML và thử phối màu bằng CSS.</p></li><li><h3>Chia sẻ cùng bạn bè</h3><p>Nhận góp ý và sửa từng chi tiết nhỏ.</p></li></ol>
-    </section>
-    <!-- LIÊN HỆ: địa chỉ example.com chỉ là mẫu. Thay bằng địa chỉ phù hợp trước khi dùng. -->
-    <section class="contact container" id="lien-he" aria-labelledby="contact-title">
-      <div><p class="eyebrow">CÙNG CHIA SẺ Ý TƯỞNG</p><h2 id="contact-title">Bạn có một ý tưởng hay?</h2><p>Mình luôn vui khi được học hỏi và làm dự án cùng bạn.</p><p class="demo-note">Portfolio minh họa · Email mẫu</p></div>
-      <a class="button email" href="mailto:annhien@example.com">annhien@example.com</a>
-    </section>
-  </main>
-  <footer class="site-footer"><div class="container footer-row"><p>© 2026 An Nhiên · Một góc nhỏ, nhiều điều để khám phá.</p><a href="#dau-trang">Về đầu trang</a></div></footer>
-</body>
+    </footer>
+  </body>
 </html>

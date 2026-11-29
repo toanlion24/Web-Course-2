@@ -10,8 +10,8 @@ http.createServer((req, res) => {
     target = path.resolve(root, '.' + relative);
     if (!target.startsWith(root + path.sep) && target !== root) throw new Error('Path');
     if (fs.existsSync(target) && fs.statSync(target).isDirectory()) target = path.join(target, 'index.html');
-    if (!fs.existsSync(target) || !fs.statSync(target).isFile()) { res.writeHead(404); res.end('Không tìm thấy trang'); return; }
+    if (!fs.existsSync(target) || !fs.statSync(target).isFile()) { res.writeHead(404); res.end('Page not found'); return; }
     res.writeHead(200, { 'Content-Type': mime[path.extname(target)] || 'application/octet-stream' });
     fs.createReadStream(target).pipe(res);
-  } catch { res.writeHead(400); res.end('Yêu cầu không hợp lệ'); }
+  } catch { res.writeHead(400); res.end('Invalid request'); }
 }).listen(4173, '127.0.0.1', () => console.log('Local: http://127.0.0.1:4173'));

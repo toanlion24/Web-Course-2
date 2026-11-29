@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#ffe15b"/><rect x="195" y="65" width="410" height="475" fill="#ff6e85" stroke="#202020" stroke-width="5" transform="rotate(-5 400 300)"/><circle cx="365" cy="245" r="90" fill="#ffe15b" stroke="#202020" stroke-width="5"/><path d="m430 275 120 180H310Z" fill="#5666c6" stroke="#202020" stroke-width="5"/><path d="M275 125h250m-250 31h160M270 482h115" stroke="#202020" stroke-width="12"/><path d="m622 100 12 35 37 2-29 23 9 35-29-21-30 21 11-35-29-23 37-2Z" fill="#ffe15b" stroke="#202020" stroke-width="4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#ffe15b" />
+  <rect
+    x="195"
+    y="65"
+    width="410"
+    height="475"
+    fill="#ff6e85"
+    stroke="#202020"
+    stroke-width="5"
+    transform="rotate(-5 400 300)"
+  />
+  <circle cx="365" cy="245" r="90" fill="#ffe15b" stroke="#202020" stroke-width="5" />
+  <path d="m430 275 120 180H310Z" fill="#5666c6" stroke="#202020" stroke-width="5" />
+  <path d="M275 125h250m-250 31h160M270 482h115" stroke="#202020" stroke-width="12" />
+  <path
+    d="m622 100 12 35 37 2-29 23 9 35-29-21-30 21 11-35-29-23 37-2Z"
+    fill="#ffe15b"
+    stroke="#202020"
+    stroke-width="4"
+  />
+</svg>

@@ -1,104 +1,307 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio mẫu của Gia Huy: giới thiệu bản thân, kỹ năng, dự án và hành trình học tập. Mẫu HTML CSS cho học sinh.">
-  <meta name="theme-color" content="#101820">
-  <title>Gia Huy | Portfolio</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body id="dau-trang">
-  <a class="skip-link" href="#noi-dung">Chuyển đến nội dung chính</a>
-  <header class="site-header">
-    <nav class="nav container" aria-label="Điều hướng chính">
-      <a class="brand" href="#dau-trang" aria-label="Gia Huy — về đầu trang">&lt;gia.huy /&gt;</a>
-      <div class="nav-links"><a href="#gioi-thieu">Về mình</a><a href="#du-an">Dự án</a><a href="#lien-he">Liên hệ</a></div>
-    </nav>
-  </header>
-  <main id="noi-dung">
-    <!-- HERO: thay tên, câu giới thiệu và chân dung bằng nội dung của em. -->
-    <section class="hero container" aria-labelledby="hero-title">
-      <div>
-        <p class="eyebrow">HELLO WORLD / GIA HUY</p>
-        <h1 id="hero-title">Mình viết code.<br><em>Và cả ước mơ.</em></h1>
-        <p class="intro">Một người thích giải câu đố, tìm hiểu công nghệ và xây những trang web có ích từ những dòng code đầu tiên.</p>
-        <div class="actions"><a class="button" href="#du-an">Khám phá dự án</a><a class="button secondary" href="#gioi-thieu">Làm quen với mình</a></div>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="An example portfolio for Gia Huy: an introduction, skills, projects, and a learning journey. An editable HTML and CSS student template."
+    />
+    <meta name="theme-color" content="#101820" />
+    <title>Gia Huy | Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Gia Huy — back to top">&lt;gia.huy /&gt;</a>
+        <div class="nav-links">
+          <a href="#about">About Me</a><a href="#projects">Projects</a
+          ><a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main-content">
+      <!-- HERO: change the name, introduction, and portrait to make this page yours. -->
+      <section class="hero container" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">HELLO WORLD / GIA HUY</p>
+          <h1 id="hero-title">Writing code.<br /><em>Building dreams.</em></h1>
+          <p class="intro">
+            I like solving puzzles, exploring technology, and building useful websites from my first
+            lines of code.
+          </p>
+          <div class="actions">
+            <a class="button" href="#projects">Explore My Projects</a
+            ><a class="button secondary" href="#about">About Me</a>
+          </div>
+        </div>
+        <figure class="hero-art">
+          <div role="img" aria-label="An illustrated code editor window">
+            <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+              <rect width="800" height="600" fill="#1b2c35" />
+              <rect
+                x="112"
+                y="100"
+                width="576"
+                height="400"
+                rx="14"
+                fill="#15252f"
+                stroke="#63818f"
+                stroke-width="3"
+              />
+              <path d="M112 158h576" stroke="#344b59" stroke-width="2" />
+              <circle cx="148" cy="130" r="8" fill="#f08c88" />
+              <circle cx="176" cy="130" r="8" fill="#f5c86b" />
+              <circle cx="204" cy="130" r="8" fill="#78f0bf" />
+              <g fill="none" stroke-width="10" stroke-linecap="round">
+                <path d="m266 235-65 65 65 65m268-130 65 65-65 65" stroke="#78f0bf" />
+                <path d="m438 210-76 180" stroke="#a0b6ff" />
+                <path d="M268 440h260" stroke="#344b59" />
+              </g>
+            </svg>
+          </div>
+          <figcaption>Currently learning CSS Grid and responsive layouts.</figcaption>
+        </figure>
+      </section>
+
+      <!-- PROJECTS: details and summary open content using HTML only. No JavaScript is needed. -->
+      <section class="section container" id="projects" aria-labelledby="work-title">
+        <div class="section-heading">
+          <h2 id="work-title">A Few Small Projects</h2>
+          <p>Example ideas for a learning journey</p>
+        </div>
+        <div class="projects">
+          <!-- Project 1: replace the title, description, and artwork here. -->
+          <article class="project">
+            <div class="project-art" role="img" aria-label="Illustration for My First Website">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="800"
+                height="600"
+                viewBox="0 0 800 600"
+              >
+                <rect width="800" height="600" fill="#1b2c35" />
+                <rect
+                  x="112"
+                  y="100"
+                  width="576"
+                  height="400"
+                  rx="14"
+                  fill="#15252f"
+                  stroke="#63818f"
+                  stroke-width="3"
+                />
+                <path d="M112 158h576" stroke="#344b59" stroke-width="2" />
+                <circle cx="148" cy="130" r="8" fill="#f08c88" />
+                <circle cx="176" cy="130" r="8" fill="#f5c86b" />
+                <circle cx="204" cy="130" r="8" fill="#78f0bf" />
+                <g fill="none" stroke-width="10" stroke-linecap="round">
+                  <path d="m266 235-65 65 65 65m268-130 65 65-65 65" stroke="#78f0bf" />
+                  <path d="m438 210-76 180" stroke="#a0b6ff" />
+                  <path d="M268 440h260" stroke="#344b59" />
+                </g>
+              </svg>
+            </div>
+            <div class="project-body">
+              <p class="category">HTML · CSS</p>
+              <h3>My First Website</h3>
+              <p>
+                A personal portfolio with a clear layout, navigation links, and a design that adapts
+                to phones.
+              </p>
+              <details>
+                <summary>Read About This Project</summary>
+                <p>
+                  <strong>Goal:</strong> A personal portfolio with a clear layout, navigation links,
+                  and a design that adapts to phones.
+                </p>
+                <p>
+                  <strong>Process:</strong> sketch the layout on paper, write the content in HTML,
+                  style it with CSS, and test it on a phone.
+                </p>
+                <p><strong>What I learned:</strong> HTML5 and how to explain an idea clearly.</p>
+              </details>
+            </div>
+          </article>
+
+          <!-- Project 2: replace the title, description, and artwork here. -->
+          <article class="project">
+            <div class="project-art" role="img" aria-label="Illustration for A Scratch Universe">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="800"
+                height="600"
+                viewBox="0 0 800 600"
+              >
+                <rect width="800" height="600" fill="#1b2c35" />
+                <circle cx="400" cy="280" r="140" fill="#8494e7" />
+                <ellipse
+                  cx="400"
+                  cy="280"
+                  rx="246"
+                  ry="60"
+                  transform="rotate(-25 400 280)"
+                  fill="none"
+                  stroke="#78f0bf"
+                  stroke-width="27"
+                />
+                <path
+                  d="M306 200q89-72 178 12M290 291q97-53 220 26"
+                  fill="none"
+                  stroke="#6472c1"
+                  stroke-width="25"
+                />
+                <g fill="#e6edf6">
+                  <circle cx="142" cy="140" r="5" />
+                  <circle cx="645" cy="143" r="5" />
+                  <circle cx="156" cy="449" r="5" />
+                  <circle cx="613" cy="463" r="5" />
+                  <circle cx="549" cy="77" r="4" />
+                </g>
+                <circle cx="655" cy="365" r="27" fill="#f6bd83" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <p class="category">SCRATCH</p>
+              <h3>A Scratch Universe</h3>
+              <p>A planned game about exploring planets while practicing conditions and loops.</p>
+              <details>
+                <summary>Read About This Project</summary>
+                <p>
+                  <strong>Goal:</strong> A planned game about exploring planets while practicing
+                  conditions and loops.
+                </p>
+                <p>
+                  <strong>Process:</strong> sketch the layout on paper, write the content in HTML,
+                  style it with CSS, and test it on a phone.
+                </p>
+                <p><strong>What I learned:</strong> CSS3 and how to explain an idea clearly.</p>
+              </details>
+            </div>
+          </article>
+
+          <!-- Project 3: replace the title, description, and artwork here. -->
+          <article class="project">
+            <div
+              class="project-art"
+              role="img"
+              aria-label="Illustration for A Better Study Planner"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="800"
+                height="600"
+                viewBox="0 0 800 600"
+              >
+                <rect width="800" height="600" fill="#1b2c35" />
+                <ellipse cx="400" cy="505" rx="245" ry="24" fill="#15212b" opacity=".08" />
+                <rect
+                  x="145"
+                  y="105"
+                  width="510"
+                  height="385"
+                  rx="20"
+                  fill="#fbfbff"
+                  stroke="#273948"
+                  stroke-width="3"
+                />
+                <path d="M145 185h510" stroke="#273948" stroke-width="3" />
+                <circle cx="181" cy="145" r="8" fill="#78f0bf" />
+                <rect x="209" y="138" width="135" height="12" rx="6" fill="#273948" />
+                <path
+                  d="M247 212v244m102-244v244m102-244v244m102-244v244M172 280h455M172 361h455"
+                  stroke="#d9deeb"
+                  stroke-width="2"
+                />
+                <rect x="178" y="223" width="53" height="42" rx="5" fill="#78f0bf" />
+                <rect x="266" y="301" width="68" height="43" rx="5" fill="#f6be82" />
+                <rect x="466" y="384" width="68" height="43" rx="5" fill="#86b9a7" />
+                <rect x="365" y="223" width="68" height="42" rx="5" fill="#b5a0e4" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <p class="category">HTML · CSS</p>
+              <h3>A Better Study Planner</h3>
+              <p>
+                A weekly study planner interface made with CSS Grid and a different color label for
+                each subject.
+              </p>
+              <details>
+                <summary>Read About This Project</summary>
+                <p>
+                  <strong>Goal:</strong> A weekly study planner interface made with CSS Grid and a
+                  different color label for each subject.
+                </p>
+                <p>
+                  <strong>Process:</strong> sketch the layout on paper, write the content in HTML,
+                  style it with CSS, and test it on a phone.
+                </p>
+                <p><strong>What I learned:</strong> Scratch and how to explain an idea clearly.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- ABOUT: replace this example with your own story. -->
+      <section class="section about container" id="about" aria-labelledby="about-title">
+        <div>
+          <p class="eyebrow">A LITTLE ABOUT ME</p>
+          <h2 id="about-title">Every bug is a new lesson.</h2>
+        </div>
+        <div>
+          <p>
+            It started with a question: “How does this button work?” From Scratch blocks to HTML and
+            CSS, I enjoy making something that runs in a browser. My next goal is to make my
+            websites easier to use on phones.
+          </p>
+          <h3>Skills I Am Practicing</h3>
+          <ul class="tags">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>Scratch</li>
+            <li>Problem Solving</li>
+          </ul>
+        </div>
+      </section>
+      <section class="section container" id="journey" aria-labelledby="journey-title">
+        <div class="section-heading">
+          <h2 id="journey-title">My Learning Journey</h2>
+          <p>Learning by making.</p>
+        </div>
+        <ol class="journey">
+          <li>
+            <h3>Start with Scratch</h3>
+            <p>Learn logical thinking by connecting code blocks.</p>
+          </li>
+          <li>
+            <h3>Explore HTML and CSS</h3>
+            <p>Build my first page and adjust its layout.</p>
+          </li>
+          <li>
+            <h3>Keep Discovering</h3>
+            <p>Practice reading errors and designing responsive pages.</p>
+          </li>
+        </ol>
+      </section>
+      <!-- CONTACT: example.com addresses are placeholders. Use an appropriate contact address before sharing. -->
+      <section class="contact container" id="contact" aria-labelledby="contact-title">
+        <div>
+          <p class="eyebrow">LET US SHARE IDEAS</p>
+          <h2 id="contact-title">Have an Idea to Share?</h2>
+          <p>I enjoy learning from others and working on creative projects together.</p>
+          <p class="demo-note">Example portfolio · Placeholder email</p>
+        </div>
+        <a class="button email" href="mailto:giahuy@example.com">giahuy@example.com</a>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <p>© 2026 Gia Huy · A little space with plenty to explore.</p>
+        <a href="#top">Back to Top</a>
       </div>
-      <figure class="hero-art">
-        <div role="img" aria-label="Cửa sổ lập trình minh họa"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#1b2c35"/><rect x="112" y="100" width="576" height="400" rx="14" fill="#15252f" stroke="#63818f" stroke-width="3"/><path d="M112 158h576" stroke="#344b59" stroke-width="2"/><circle cx="148" cy="130" r="8" fill="#f08c88"/><circle cx="176" cy="130" r="8" fill="#f5c86b"/><circle cx="204" cy="130" r="8" fill="#78f0bf"/><g fill="none" stroke-width="10" stroke-linecap="round"><path d="m266 235-65 65 65 65m268-130 65 65-65 65" stroke="#78f0bf"/><path d="m438 210-76 180" stroke="#a0b6ff"/><path d="M268 440h260" stroke="#344b59"/></g></svg></div>
-        <figcaption>Đang học: CSS Grid & responsive.</figcaption>
-      </figure>
-    </section>
-
-    <!-- DỰ ÁN: details/summary mở nội dung bằng HTML, không cần JavaScript. -->
-    <section class="section container" id="du-an" aria-labelledby="work-title">
-      <div class="section-heading"><h2 id="work-title">Một vài dự án nhỏ</h2><p>Ý tưởng mẫu cho hành trình học tập</p></div>
-      <div class="projects">
-        <!-- Dự án 1: thay tiêu đề, mô tả và hình minh họa tại đây. -->
-        <article class="project">
-          <div class="project-art" role="img" aria-label="Minh họa cho Trang web đầu tiên"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#1b2c35"/><rect x="112" y="100" width="576" height="400" rx="14" fill="#15252f" stroke="#63818f" stroke-width="3"/><path d="M112 158h576" stroke="#344b59" stroke-width="2"/><circle cx="148" cy="130" r="8" fill="#f08c88"/><circle cx="176" cy="130" r="8" fill="#f5c86b"/><circle cx="204" cy="130" r="8" fill="#78f0bf"/><g fill="none" stroke-width="10" stroke-linecap="round"><path d="m266 235-65 65 65 65m268-130 65 65-65 65" stroke="#78f0bf"/><path d="m438 210-76 180" stroke="#a0b6ff"/><path d="M268 440h260" stroke="#344b59"/></g></svg></div>
-          <div class="project-body">
-            <p class="category">HTML · CSS</p>
-            <h3>Trang web đầu tiên</h3>
-            <p>Portfolio giới thiệu bản thân với bố cục rõ ràng, điều hướng và thiết kế cho điện thoại.</p>
-            <details>
-              <summary>Xem ý tưởng thực hiện</summary>
-              <p><strong>Mục tiêu:</strong> Portfolio giới thiệu bản thân với bố cục rõ ràng, điều hướng và thiết kế cho điện thoại.</p>
-              <p><strong>Cách làm:</strong> phác thảo bố cục trên giấy, viết nội dung bằng HTML, dùng CSS để chỉnh màu và thử lại trên điện thoại.</p>
-              <p><strong>Điều học được:</strong> HTML5 và cách trình bày một ý tưởng rõ ràng.</p>
-            </details>
-          </div>
-        </article>
-
-        <!-- Dự án 2: thay tiêu đề, mô tả và hình minh họa tại đây. -->
-        <article class="project">
-          <div class="project-art" role="img" aria-label="Minh họa cho Vũ trụ Scratch"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#1b2c35"/><circle cx="400" cy="280" r="140" fill="#8494e7"/><ellipse cx="400" cy="280" rx="246" ry="60" transform="rotate(-25 400 280)" fill="none" stroke="#78f0bf" stroke-width="27"/><path d="M306 200q89-72 178 12M290 291q97-53 220 26" fill="none" stroke="#6472c1" stroke-width="25"/><g fill="#e6edf6"><circle cx="142" cy="140" r="5"/><circle cx="645" cy="143" r="5"/><circle cx="156" cy="449" r="5"/><circle cx="613" cy="463" r="5"/><circle cx="549" cy="77" r="4"/></g><circle cx="655" cy="365" r="27" fill="#f6bd83"/></svg></div>
-          <div class="project-body">
-            <p class="category">SCRATCH</p>
-            <h3>Vũ trụ Scratch</h3>
-            <p>Ý tưởng trò chơi khám phá các hành tinh, luyện tư duy điều kiện và vòng lặp.</p>
-            <details>
-              <summary>Xem ý tưởng thực hiện</summary>
-              <p><strong>Mục tiêu:</strong> Ý tưởng trò chơi khám phá các hành tinh, luyện tư duy điều kiện và vòng lặp.</p>
-              <p><strong>Cách làm:</strong> phác thảo bố cục trên giấy, viết nội dung bằng HTML, dùng CSS để chỉnh màu và thử lại trên điện thoại.</p>
-              <p><strong>Điều học được:</strong> CSS3 và cách trình bày một ý tưởng rõ ràng.</p>
-            </details>
-          </div>
-        </article>
-
-        <!-- Dự án 3: thay tiêu đề, mô tả và hình minh họa tại đây. -->
-        <article class="project">
-          <div class="project-art" role="img" aria-label="Minh họa cho Lịch học thông minh"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#1b2c35"/><ellipse cx="400" cy="505" rx="245" ry="24" fill="#15212b" opacity=".08"/><rect x="145" y="105" width="510" height="385" rx="20" fill="#fbfbff" stroke="#273948" stroke-width="3"/><path d="M145 185h510" stroke="#273948" stroke-width="3"/><circle cx="181" cy="145" r="8" fill="#78f0bf"/><rect x="209" y="138" width="135" height="12" rx="6" fill="#273948"/><path d="M247 212v244m102-244v244m102-244v244m102-244v244M172 280h455M172 361h455" stroke="#d9deeb" stroke-width="2"/><rect x="178" y="223" width="53" height="42" rx="5" fill="#78f0bf"/><rect x="266" y="301" width="68" height="43" rx="5" fill="#f6be82"/><rect x="466" y="384" width="68" height="43" rx="5" fill="#86b9a7"/><rect x="365" y="223" width="68" height="42" rx="5" fill="#b5a0e4"/></svg></div>
-          <div class="project-body">
-            <p class="category">HTML · CSS</p>
-            <h3>Lịch học thông minh</h3>
-            <p>Giao diện lịch học theo tuần được sắp xếp bằng CSS Grid và nhãn màu cho từng môn.</p>
-            <details>
-              <summary>Xem ý tưởng thực hiện</summary>
-              <p><strong>Mục tiêu:</strong> Giao diện lịch học theo tuần được sắp xếp bằng CSS Grid và nhãn màu cho từng môn.</p>
-              <p><strong>Cách làm:</strong> phác thảo bố cục trên giấy, viết nội dung bằng HTML, dùng CSS để chỉnh màu và thử lại trên điện thoại.</p>
-              <p><strong>Điều học được:</strong> Scratch và cách trình bày một ý tưởng rõ ràng.</p>
-            </details>
-          </div>
-        </article></div>
-    </section>
-    <!-- GIỚI THIỆU: kể câu chuyện của chính em. -->
-    <section class="section about container" id="gioi-thieu" aria-labelledby="about-title">
-      <div><p class="eyebrow">MỘT CHÚT VỀ MÌNH</p><h2 id="about-title">Mỗi lỗi sai là một bài học mới.</h2></div>
-      <div><p>Mình bắt đầu với câu hỏi “Nút này hoạt động như thế nào?”. Từ những khối lệnh Scratch đến HTML và CSS, mình thích cảm giác tự làm được một sản phẩm chạy trên trình duyệt. Mục tiêu tiếp theo: làm web dễ dùng hơn trên điện thoại.</p><h3>Mình đang học & thực hành</h3><ul class="tags"><li>HTML5</li><li>CSS3</li><li>Scratch</li><li>Giải quyết vấn đề</li></ul></div>
-    </section>
-    <section class="section container" id="hanh-trinh" aria-labelledby="journey-title">
-      <div class="section-heading"><h2 id="journey-title">Hành trình của mình</h2><p>Học bằng cách tự tay làm.</p></div>
-      <ol class="journey"><li><h3>Khởi động với Scratch</h3><p>Học tư duy logic qua các khối lệnh.</p></li><li><h3>Làm quen HTML & CSS</h3><p>Tự xây trang đầu tiên và chỉnh từng khoảng cách.</p></li><li><h3>Tiếp tục khám phá</h3><p>Tập đọc lỗi và thiết kế giao diện responsive.</p></li></ol>
-    </section>
-    <!-- LIÊN HỆ: địa chỉ example.com chỉ là mẫu. Thay bằng địa chỉ phù hợp trước khi dùng. -->
-    <section class="contact container" id="lien-he" aria-labelledby="contact-title">
-      <div><p class="eyebrow">CÙNG CHIA SẺ Ý TƯỞNG</p><h2 id="contact-title">Bạn có một ý tưởng hay?</h2><p>Mình luôn vui khi được học hỏi và làm dự án cùng bạn.</p><p class="demo-note">Portfolio minh họa · Email mẫu</p></div>
-      <a class="button email" href="mailto:giahuy@example.com">giahuy@example.com</a>
-    </section>
-  </main>
-  <footer class="site-footer"><div class="container footer-row"><p>© 2026 Gia Huy · Một góc nhỏ, nhiều điều để khám phá.</p><a href="#dau-trang">Về đầu trang</a></div></footer>
-</body>
+    </footer>
+  </body>
 </html>

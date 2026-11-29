@@ -6,7 +6,7 @@ A portfolio project for middle school students, using **HTML and CSS only**.
 
 Choose one of the five templates and turn it into a website about **you**. Keep the useful structure, but replace the example identity, writing, images, projects, and visual style with your own choices.
 
-You do not need JavaScript.
+You do not need JavaScript. Every template includes readable HTML, CSS, and SVG source that students can edit directly. There are no locked components or required generation steps.
 
 ## Project resources
 
@@ -17,19 +17,56 @@ You do not need JavaScript.
 
 To work offline, download and unzip a template, then open its **index.html** in a browser. You do not need Node.js or an Internet connection to edit a template.
 
-The starter websites contain Vietnamese example content. **Your finished portfolio should use English for all visible writing.** You may keep the existing CSS class names and section IDs.
+All starter content and code comments are in English. Replace the example writing with your own English text. You may keep the existing CSS class names and section IDs.
 
 ## Choose your starting template
 
 | Template | Style | A good choice if you enjoy… | Source | Download |
 | --- | --- | --- | --- | --- |
-| An Nhiên | Simple, purple, calm | Reading, writing, or clean designs | [Open folder](dist/01-an-nhien) | [ZIP](dist/downloads/01-an-nhien.zip) |
+| Alex | Simple, purple, calm | Reading, writing, or clean designs | [Open folder](dist/01-an-nhien) | [ZIP](dist/downloads/01-an-nhien.zip) |
 | Minh Anh | Bright, colorful, playful | Art, illustration, or graphic design | [Open folder](dist/02-minh-anh) | [ZIP](dist/downloads/02-minh-anh.zip) |
 | Gia Huy | Dark background, mint green | Coding, games, or technology | [Open folder](dist/03-gia-huy) | [ZIP](dist/downloads/03-gia-huy.zip) |
-| Khánh Linh | Gallery and magazine layout | Photography or visual storytelling | [Open folder](dist/04-khanh-linh) | [ZIP](dist/downloads/04-khanh-linh.zip) |
-| Bảo Nam | Green, natural, friendly | Nature, science, or community activities | [Open folder](dist/05-bao-nam) | [ZIP](dist/downloads/05-bao-nam.zip) |
+| Khanh Linh | Gallery and magazine layout | Photography or visual storytelling | [Open folder](dist/04-khanh-linh) | [ZIP](dist/downloads/04-khanh-linh.zip) |
+| Bao Nam | Green, natural, friendly | Nature, science, or community activities | [Open folder](dist/05-bao-nam) | [ZIP](dist/downloads/05-bao-nam.zip) |
 
 You can choose any template, even if your interests are different.
+
+## Work without Visual Studio on macOS or Windows
+
+Visual Studio is not required. Choose one of the following editing options. All three let you change the complete HTML and CSS source.
+
+### Option A TextEdit on macOS with no installation
+
+1. Download and unzip a template in Finder. Make a working copy.
+2. Open TextEdit. In TextEdit > Settings > Open and Save, enable the option to display HTML files as HTML code instead of formatted text.
+3. Open index.html using TextEdit. If needed, choose Format > Make Plain Text. Do not save the page as rich text.
+4. Open style.css in TextEdit as plain text too. When creating code files, turn off Smart Quotes and Smart Dashes under Edit > Substitutions.
+5. Save with Command S. Keep the exact names index.html and style.css. If asked about an HTML extension, keep .html; do not add .txt.
+6. Open the same index.html in Safari. After saving an edit, switch to Safari and press Command R.
+
+If you see a formatted page in TextEdit instead of tags, check its HTML setting and reopen the file. [Apple TextEdit HTML guide](https://support.apple.com/guide/textedit/work-with-html-documents-txted0b6cd61/mac).
+
+### Option B A browser editor with no desktop installation
+
+1. Open [vscode.dev](https://vscode.dev/) in Chrome or Edge.
+2. Choose Open Folder and select your unzipped working copy. Allow access to that selected folder if prompted.
+3. Edit index.html and style.css, then save. Open index.html from Finder or File Explorer in a separate browser tab to preview it.
+4. Save the source and refresh the preview after each change. No terminal or extension is needed for these static pages.
+
+VS Code for the Web also supports Safari and Firefox, but opening a complete local folder depends on browser file system support. If Open Folder is unavailable, use TextEdit or another plain text editor. [Official browser editor guide](https://code.visualstudio.com/docs/remote/vscode-web).
+
+### Option C Notepad on Windows with no installation
+
+Open each source file with Notepad. Save with Control S and refresh the browser with Control R. When creating a file, choose All files and UTF-8, and use the exact filename index.html or style.css rather than a .txt filename.
+
+### Common checks on every computer
+
+- Work in an extracted folder, not inside a ZIP archive.
+- Keep index.html, style.css, and assets together.
+- Use a plain text or code editor rather than Word or Pages for source code.
+- Check exact image names, including capital letters and file extensions.
+- The editing pattern is Edit > Save > Refresh > Check.
+- If using a school computer, keep your working copy in a location you can save and download.
 
 ## Task 1 — Set up your project
 
@@ -268,9 +305,9 @@ Also translate section headings, image captions, expandable project text, the fo
 
 You may keep the existing section IDs. A link and its destination must match:
 
-    <a href="#du-an">My Projects</a>
+    <a href="#projects">My Projects</a>
 
-    <section id="du-an">
+    <section id="projects">
       <!-- Project content -->
     </section>
 
@@ -371,11 +408,11 @@ Choose one or more:
 ## Notes for teachers and maintainers
 
 - The example characters, projects, and learning journeys are fictional teaching content.
-- The Khánh Linh template uses original landscape SVG illustrations as placeholders. Students can replace them with their own photos.
+- The Khanh Linh template uses original landscape SVG illustrations as placeholders. Students can replace them with their own photos.
 - Addresses ending in **example.com** are placeholders. The templates have no backend for receiving messages.
-- The Figma file contains ten editable reference frames: a 1280px desktop frame and a 390px mobile frame for each template. Image cropping in the Khánh Linh Figma frames may need manual adjustment; the final refinement was limited by the Figma Starter tool quota.
-- Each template includes a Vietnamese README.md. This root README contains the complete English assignment.
-- Do not regenerate the templates while students are editing them. The content generator writes over template HTML and CSS.
+- The Figma file contains ten editable reference frames: a 1280px desktop frame and a 390px mobile frame for each template. Image cropping in the Khanh Linh Figma frames may need manual adjustment; the final refinement was limited by the Figma Starter tool quota.
+- Each template includes an English README.md and a complete editable ASSIGNMENT.md.
+- Students should edit their copied HTML and CSS directly. The maintenance generator requires an explicit --output staging folder and refuses to overwrite the live dist folder.
 
 For a local collection preview, with Node.js installed:
 

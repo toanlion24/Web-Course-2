@@ -1,16 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
-const root = path.resolve(import.meta.dirname, '../dist');
+const outputArgument = process.argv.find(value => value.startsWith('--output='));
+if (!outputArgument) throw new Error('Supply --output=PATH to a separate staging folder. Existing student files are never regenerated in place.');
+const root = path.resolve(outputArgument.slice('--output='.length));
+if (root.toLowerCase() === path.resolve(import.meta.dirname, '../dist').toLowerCase()) throw new Error('Refusing to overwrite the live dist folder. Generate a separate staging copy.');
 const write = (file, content) => { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), content.trimStart()); };
 const figma = 'https://www.figma.com/design/drbmiIkNChFV6Su5QRFrvJ';
-const data = [
-  { slug:'01-an-nhien', theme:'minimal', name:'An Nhiên', brand:'an nhiên.', title:'Những điều nhỏ.<br><em>Ước mơ lớn.</em>', plain:'Những điều nhỏ. Ước mơ lớn.', eyebrow:'XIN CHÀO, MÌNH LÀ AN NHIÊN', intro:'Một học sinh thích đọc sách, vẽ những điều dễ thương và biến ý tưởng thành trang web.', note:'Học một điều mới, mỗi ngày.', about:'Tò mò là cách mình lớn lên.', bio:'Mình tin một ý tưởng nhỏ cũng có thể mang đến niềm vui. Sau giờ học, mình thường đọc truyện, ghi lại những điều thú vị và thử thiết kế một thứ mới. Đây là góc nhỏ lưu giữ những gì mình đang học và làm.', skills:['HTML cơ bản','CSS & màu sắc','Viết sáng tạo','Làm việc nhóm'], level:'Dễ bắt đầu', concept:'Tối giản · Tím lavender', color:'#7354bb', bg:'#f8f7fc', ink:'#252035', accent:'#e9e1fa', projects:[['Góc sách của mình','HTML · CSS','Một trang giới thiệu ba cuốn sách yêu thích, có bìa sách, lời giới thiệu và góc cảm nhận.','books'],['Một tuần nhiều màu','THIẾT KẾ','Thời khóa biểu trực quan giúp mình cân bằng việc học, đọc sách và các hoạt động yêu thích.','planner'],['Lớp mình thật vui','HTML · CSS','Trang giới thiệu lớp với câu chuyện, nội quy và những hoạt động đáng nhớ.','school']], activities:[['Bắt đầu từ tò mò','Tìm hiểu cách một trang web được tạo ra.'],['Tự tay thực hành','Viết HTML và thử phối màu bằng CSS.'],['Chia sẻ cùng bạn bè','Nhận góp ý và sửa từng chi tiết nhỏ.']], mail:'annhien@example.com' },
-  { slug:'02-minh-anh', theme:'creative', name:'Minh Anh', brand:'MA / STUDIO', title:'Ý tưởng nhỏ.<br><em>Sắc màu lớn!</em>', plain:'Ý tưởng nhỏ. Sắc màu lớn!', eyebrow:'MINH ANH — GÓC SÁNG TẠO', intro:'Mình thích vẽ, thích thử và thích làm mọi thứ theo cách thật nhiều màu sắc.', note:'Luôn có chỗ cho một ý tưởng mới.', about:'Thích thử. Thích sai. Thích làm lại.', bio:'Một cuốn sổ phác thảo, vài cây bút màu và rất nhiều câu hỏi “nếu như…”. Đó là cách mình bắt đầu mỗi dự án. Mình đang học cách kết hợp hình khối, chữ và màu để kể những câu chuyện của riêng mình.', skills:['Phối màu','Vẽ minh họa','Typography','HTML & CSS'], level:'Cơ bản', concept:'Nổi bật · Vàng & hồng', color:'#c43857', bg:'#fffdf4', ink:'#202020', accent:'#ffe15b', projects:[['Ngày hội sáng tạo','POSTER','Bộ poster ngày hội của lớp với hình khối đơn giản và những gam màu vui nhộn.','poster'],['Bảng cảm xúc','MINH HỌA','Những nhân vật nhỏ thể hiện niềm vui, sự tò mò và lòng can đảm thử điều mới.','shapes'],['Câu lạc bộ sắc màu','HTML · CSS','Trang giới thiệu câu lạc bộ mỹ thuật với lịch hoạt động và các sản phẩm của thành viên.','studio']], activities:[['Nhặt nhạnh ý tưởng','Ghi lại những màu sắc và câu chuyện quanh mình.'],['Phác thảo thật nhiều','Vẽ ít nhất ba cách thể hiện cho mỗi ý tưởng.'],['Biến thành sản phẩm','Chọn một phương án, hoàn thiện và chia sẻ.']], mail:'minhanh@example.com' },
-  { slug:'03-gia-huy', theme:'coder', name:'Gia Huy', brand:'<gia.huy />', title:'Mình viết code.<br><em>Và cả ước mơ.</em>', plain:'Mình viết code. Và cả ước mơ.', eyebrow:'HELLO WORLD / GIA HUY', intro:'Một người thích giải câu đố, tìm hiểu công nghệ và xây những trang web có ích từ những dòng code đầu tiên.', note:'Đang học: CSS Grid & responsive.', about:'Mỗi lỗi sai là một bài học mới.', bio:'Mình bắt đầu với câu hỏi “Nút này hoạt động như thế nào?”. Từ những khối lệnh Scratch đến HTML và CSS, mình thích cảm giác tự làm được một sản phẩm chạy trên trình duyệt. Mục tiêu tiếp theo: làm web dễ dùng hơn trên điện thoại.', skills:['HTML5','CSS3','Scratch','Giải quyết vấn đề'], level:'Cơ bản → khá', concept:'Công nghệ · Đen & mint', color:'#78f0bf', bg:'#101820', ink:'#f1f7fa', accent:'#1b2c35', projects:[['Trang web đầu tiên','HTML · CSS','Portfolio giới thiệu bản thân với bố cục rõ ràng, điều hướng và thiết kế cho điện thoại.','code'],['Vũ trụ Scratch','SCRATCH','Ý tưởng trò chơi khám phá các hành tinh, luyện tư duy điều kiện và vòng lặp.','space'],['Lịch học thông minh','HTML · CSS','Giao diện lịch học theo tuần được sắp xếp bằng CSS Grid và nhãn màu cho từng môn.','planner']], activities:[['Khởi động với Scratch','Học tư duy logic qua các khối lệnh.'],['Làm quen HTML & CSS','Tự xây trang đầu tiên và chỉnh từng khoảng cách.'],['Tiếp tục khám phá','Tập đọc lỗi và thiết kế giao diện responsive.']], mail:'giahuy@example.com' },
-  { slug:'04-khanh-linh', theme:'photo', name:'Khánh Linh', brand:'LINH / A LITTLE FRAME', title:'Nhìn chậm lại.<br><em>Thấy nhiều hơn.</em>', plain:'Nhìn chậm lại. Thấy nhiều hơn.', eyebrow:'GÓC NHÌN CỦA KHÁNH LINH', intro:'Mình lưu lại những khoảng trời, góc phố và khoảnh khắc bình thường theo một cách thật riêng.', note:'Những góc nhìn đang lớn lên.', about:'Một khung hình, một câu chuyện.', bio:'Mình thích đi bộ chậm, quan sát ánh sáng thay đổi và tìm những chi tiết thường bị bỏ qua. Góc portfolio này là nơi mình tập kể chuyện bằng hình ảnh, bố cục và những dòng ghi chú ngắn.', skills:['Quan sát ánh sáng','Bố cục hình ảnh','Kể chuyện','HTML & CSS'], level:'Khá', concept:'Tạp chí · Xanh trời & cam', color:'#bd4a27', bg:'#f5f9fc', ink:'#162d3c', accent:'#dcebf3', projects:[['Một chiều bên biển','PHONG CẢNH','Thử nghiệm bố cục với đường chân trời thấp, màu xanh của biển và điểm nhấn mặt trời.','sea'],['Thành phố thức giấc','ĐỜI THƯỜNG','Ghi lại nhịp điệu của các mái nhà, cửa sổ và ánh nắng đầu ngày.','city'],['Khoảng xanh nhỏ','THIÊN NHIÊN','Quan sát hình dáng của lá và những lớp không gian xanh trong một khu vườn.','garden']], activities:[['Quan sát','Tìm một chủ đề nhỏ trong cuộc sống thường ngày.'],['Chọn góc nhìn','Thử bố cục gần, xa và những khoảng trống.'],['Kể lại câu chuyện','Chọn hình và viết vài dòng về điều mình nhìn thấy.']], mail:'khanhlinh@example.com' },
-  { slug:'05-bao-nam', theme:'nature', name:'Bảo Nam', brand:'nam & những mầm xanh', title:'Lớn lên cùng<br><em>những điều xanh.</em>', plain:'Lớn lên cùng những điều xanh.', eyebrow:'NHẬT KÝ XANH CỦA BẢO NAM', intro:'Mình thích cây cối, những thí nghiệm nhỏ và các ý tưởng giúp trường học xanh hơn mỗi ngày.', note:'Bắt đầu từ một hạt mầm.', about:'Việc nhỏ hôm nay, thay đổi ngày mai.', bio:'Chăm một chậu cây giúp mình học cách kiên nhẫn. Làm một dự án nhóm giúp mình hiểu sức mạnh của những hành động nhỏ. Mình ghi lại ở đây các thử nghiệm, hoạt động và điều học được trên hành trình sống xanh.', skills:['Quan sát khoa học','Chăm sóc cây','Thuyết trình','HTML & CSS'], level:'Cơ bản → khá', concept:'Tự nhiên · Xanh lá', color:'#27634a', bg:'#f3f7ef', ink:'#20382c', accent:'#dce9ce', projects:[['Vườn nhỏ bên cửa sổ','NHẬT KÝ','Theo dõi một chậu cây từ lúc gieo hạt, ghi nhận ánh sáng, lượng nước và sự thay đổi.','garden'],['Một tuần ít nhựa','HOẠT ĐỘNG','Bảng ý tưởng về các đồ dùng có thể tái sử dụng trong sinh hoạt hằng ngày ở lớp.','eco'],['Góc xanh của lớp','HTML · CSS','Trang web giới thiệu kế hoạch chăm cây, phân công các nhóm và ghi lại hoạt động.','school']], activities:[['Đặt câu hỏi','Điều gì có thể làm cho góc học tập xanh hơn?'],['Thử từ việc nhỏ','Gieo hạt, quan sát và ghi chép mỗi tuần.'],['Rủ bạn cùng làm','Chia sẻ cách làm và cùng chăm góc xanh của lớp.']], mail:'baonam@example.com' }
-];
-// Tranh vector gốc, không dùng ảnh mạng. Có thể đổi màu ngay trong SVG.
+import data from "./portfolio-data.mjs";
+import { guideHtml } from "./learning-guide.mjs";
+// Original vector illustrations. Edit their colors directly in the SVG.
 function art(kind, c='#7354bb', bg='#e9e1fa') {
   const start=`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="${bg}"/>`;
   const end='</svg>';
@@ -32,7 +30,7 @@ function art(kind, c='#7354bb', bg='#e9e1fa') {
   };
   return start + (drawings[kind] || drawings.portrait) + end;
 }
-const baseCss=`/* 1. Nền tảng: sửa màu chủ đạo trong :root ở phần phong cách bên dưới. */
+const baseCss=`/* 1. Base styles. Edit the color variables in :root to personalize this template. */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body { margin: 0; color: var(--ink); background: var(--bg); font-family: 'DM Sans', Arial, sans-serif; font-size: 1rem; line-height: 1.7; }
@@ -96,7 +94,7 @@ details p { margin: .8rem 0 .2rem; }
 .footer-row p { margin: 0; }
 .footer-row a { padding-block: .5rem; }
 .demo-note { font-size: .85rem; margin-top: .9rem; color: var(--muted); }
-/* 3. Responsive: bố cục co lại khi xem trên máy tính bảng và điện thoại. */
+/* 3. Responsive layouts for tablets and phones. */
 @media (max-width: 800px) {
   .hero { gap: 2rem; padding-block: 3.5rem; }
   .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -198,18 +196,18 @@ h1 em { font-style: italic; }
 @media(max-width:600px) { .about { padding: 1.5rem; } }`
 };
 function projects(d) {return d.projects.map((p,i)=>`
-        <!-- Dự án ${i+1}: thay tiêu đề, mô tả và hình minh họa tại đây. -->
+        <!-- Project ${i+1}: replace the title, description, and artwork here. -->
         <article class="project">
-          <div class="project-art" role="img" aria-label="Minh họa cho ${p[0]}">${art(p[3],d.color,d.accent)}</div>
+          <div class="project-art" role="img" aria-label="Illustration for ${p[0]}">${art(p[3],d.color,d.accent)}</div>
           <div class="project-body">
             <p class="category">${p[1]}</p>
             <h3>${p[0]}</h3>
             <p>${p[2]}</p>
             <details>
-              <summary>Xem ý tưởng thực hiện</summary>
-              <p><strong>Mục tiêu:</strong> ${p[2]}</p>
-              <p><strong>Cách làm:</strong> phác thảo bố cục trên giấy, viết nội dung bằng HTML, dùng CSS để chỉnh màu và thử lại trên điện thoại.</p>
-              <p><strong>Điều học được:</strong> ${d.skills[i]} và cách trình bày một ý tưởng rõ ràng.</p>
+              <summary>Read About This Project</summary>
+              <p><strong>Goal:</strong> ${p[2]}</p>
+              <p><strong>Process:</strong> sketch the layout on paper, write the content in HTML, style it with CSS, and test it on a phone.</p>
+              <p><strong>What I learned:</strong> ${d.skills[i]} and how to explain an idea clearly.</p>
             </details>
           </div>
         </article>`).join('\n');}
@@ -217,94 +215,94 @@ for (const d of data) {
   const heroKind={minimal:'portrait',creative:'shapes',coder:'code',photo:'sea',nature:'garden'}[d.theme];
   write(`${d.slug}/assets/hero.svg`,art(heroKind,d.color,d.accent));
   d.projects.forEach((p,i)=>write(`${d.slug}/assets/project-${i+1}.svg`,art(p[3],d.color,d.accent)));
-  write(`${d.slug}/style.css`, `@import url('assets/fonts/fonts.css');\n\n/* 2. Bảng màu của mẫu ${d.name}. */\n:root {\n  --bg: ${d.bg};\n  --ink: ${d.ink};\n  --color: ${d.color};\n  --accent: ${d.accent};\n  --muted: ${d.theme==='coder'?'#b2c3ce':d.theme==='nature'?'#526b58':'#5c5c6a'};\n  --line: ${d.theme==='coder'?'#344754':d.theme==='nature'?'#c7d7bc':'#d8d8df'};\n  --button-text: ${d.theme==='coder'?'#101820':'#ffffff'};\n  --radius: ${d.theme==='creative'||d.theme==='photo'?'0px':'12px'};\n  --button-radius: ${['minimal','nature'].includes(d.theme)?'40px':d.theme==='creative'?'0px':'6px'};\n}\n\n${baseCss}\n/* 4. Bố cục và chi tiết riêng của mẫu. */\n${themeCss[d.theme]}\n`);
+  write(`${d.slug}/style.css`, `@import url('assets/fonts/fonts.css');\n\n/* 2. Color palette for ${d.name}. */\n:root {\n  --bg: ${d.bg};\n  --ink: ${d.ink};\n  --color: ${d.color};\n  --accent: ${d.accent};\n  --muted: ${d.theme==='coder'?'#b2c3ce':d.theme==='nature'?'#526b58':'#5c5c6a'};\n  --line: ${d.theme==='coder'?'#344754':d.theme==='nature'?'#c7d7bc':'#d8d8df'};\n  --button-text: ${d.theme==='coder'?'#101820':'#ffffff'};\n  --radius: ${d.theme==='creative'||d.theme==='photo'?'0px':'12px'};\n  --button-radius: ${['minimal','nature'].includes(d.theme)?'40px':d.theme==='creative'?'0px':'6px'};\n}\n\n${baseCss}\n/* 4. Layout and details specific to this template. */\n${themeCss[d.theme]}\n`);
   const about=`
-    <!-- GIỚI THIỆU: kể câu chuyện của chính em. -->
-    <section class="section about container" id="gioi-thieu" aria-labelledby="about-title">
-      <div><p class="eyebrow">MỘT CHÚT VỀ MÌNH</p><h2 id="about-title">${d.about}</h2></div>
-      <div><p>${d.bio}</p><h3>Mình đang học & thực hành</h3><ul class="tags">${d.skills.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+    <!-- ABOUT: replace this example with your own story. -->
+    <section class="section about container" id="about" aria-labelledby="about-title">
+      <div><p class="eyebrow">A LITTLE ABOUT ME</p><h2 id="about-title">${d.about}</h2></div>
+      <div><p>${d.bio}</p><h3>Skills I Am Practicing</h3><ul class="tags">${d.skills.map(s=>`<li>${s}</li>`).join('')}</ul></div>
     </section>`;
   const works=`
-    <!-- DỰ ÁN: details/summary mở nội dung bằng HTML, không cần JavaScript. -->
-    <section class="section container" id="du-an" aria-labelledby="work-title">
-      <div class="section-heading"><h2 id="work-title">${d.theme==='photo'?'Những khung hình nhỏ':d.theme==='creative'?'Những thứ mình đã làm':'Một vài dự án nhỏ'}</h2><p>${d.theme==='photo'?'Bộ sưu tập mẫu · Tranh phong cảnh SVG':'Ý tưởng mẫu cho hành trình học tập'}</p></div>
+    <!-- PROJECTS: details and summary open content using HTML only. No JavaScript is needed. -->
+    <section class="section container" id="projects" aria-labelledby="work-title">
+      <div class="section-heading"><h2 id="work-title">${d.theme==='photo'?'Little Frames':d.theme==='creative'?'Things I Have Made':'A Few Small Projects'}</h2><p>${d.theme==='photo'?'Example collection · SVG landscape illustrations':'Example ideas for a learning journey'}</p></div>
       <div class="projects">${projects(d)}</div>
     </section>`;
   write(`${d.slug}/index.html`,`<!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio mẫu của ${d.name}: giới thiệu bản thân, kỹ năng, dự án và hành trình học tập. Mẫu HTML CSS cho học sinh.">
+  <meta name="description" content="An example portfolio for ${d.name}: an introduction, skills, projects, and a learning journey. An editable HTML and CSS student template.">
   <meta name="theme-color" content="${d.bg}">
   <title>${d.name} | Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
-<body id="dau-trang">
-  <a class="skip-link" href="#noi-dung">Chuyển đến nội dung chính</a>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
-    <nav class="nav container" aria-label="Điều hướng chính">
-      <a class="brand" href="#dau-trang" aria-label="${d.name} — về đầu trang">${d.brand.replaceAll('<','&lt;').replaceAll('>','&gt;')}</a>
-      <div class="nav-links"><a href="#gioi-thieu">Về mình</a><a href="#du-an">Dự án</a><a href="#lien-he">Liên hệ</a></div>
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="${d.name} — back to top">${d.brand.replaceAll('<','&lt;').replaceAll('>','&gt;')}</a>
+      <div class="nav-links"><a href="#about">About Me</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
     </nav>
   </header>
-  <main id="noi-dung">
-    <!-- HERO: thay tên, câu giới thiệu và chân dung bằng nội dung của em. -->
+  <main id="main-content">
+    <!-- HERO: change the name, introduction, and portrait to make this page yours. -->
     <section class="hero container" aria-labelledby="hero-title">
       <div>
         <p class="eyebrow">${d.eyebrow}</p>
         <h1 id="hero-title">${d.title}</h1>
         <p class="intro">${d.intro}</p>
-        <div class="actions"><a class="button" href="#du-an">Khám phá dự án</a><a class="button secondary" href="#gioi-thieu">Làm quen với mình</a></div>
+        <div class="actions"><a class="button" href="#projects">Explore My Projects</a><a class="button secondary" href="#about">About Me</a></div>
       </div>
       <figure class="hero-art">
-        <div role="img" aria-label="${d.theme==='minimal'?'Chân dung minh họa An Nhiên':d.theme==='photo'?'Phong cảnh biển minh họa bằng vector':d.theme==='coder'?'Cửa sổ lập trình minh họa':d.theme==='nature'?'Chậu cây xanh minh họa':'Những hình khối và nhân vật nhiều màu'}">${art(heroKind,d.color,d.accent)}</div>
-        <figcaption>${d.note}${d.theme==='photo'?'<span> Minh họa SVG · Có thể thay bằng ảnh của em</span>':''}</figcaption>
+        <div role="img" aria-label="${d.theme==='minimal'?'Illustrated portrait of Alex':d.theme==='photo'?'A vector illustration of a seaside landscape':d.theme==='coder'?'An illustrated code editor window':d.theme==='nature'?'An illustration of a green potted plant':'Colorful shapes and friendly characters'}">${art(heroKind,d.color,d.accent)}</div>
+        <figcaption>${d.note}${d.theme==='photo'?'<span> SVG illustration · Replace it with your own image</span>':''}</figcaption>
       </figure>
     </section>
 ${['photo','creative','coder'].includes(d.theme)?works+about:about+works}
-    <section class="section container" id="hanh-trinh" aria-labelledby="journey-title">
-      <div class="section-heading"><h2 id="journey-title">${d.theme==='nature'?'Từng bước, từng mầm xanh':'Hành trình của mình'}</h2><p>Học bằng cách tự tay làm.</p></div>
+    <section class="section container" id="journey" aria-labelledby="journey-title">
+      <div class="section-heading"><h2 id="journey-title">${d.theme==='nature'?'Small Steps for a Greener World':'My Learning Journey'}</h2><p>Learning by making.</p></div>
       <ol class="journey">${d.activities.map(a=>`<li><h3>${a[0]}</h3><p>${a[1]}</p></li>`).join('')}</ol>
     </section>
-    <!-- LIÊN HỆ: địa chỉ example.com chỉ là mẫu. Thay bằng địa chỉ phù hợp trước khi dùng. -->
-    <section class="contact container" id="lien-he" aria-labelledby="contact-title">
-      <div><p class="eyebrow">CÙNG CHIA SẺ Ý TƯỞNG</p><h2 id="contact-title">${d.theme==='nature'?'Cùng gieo một ý tưởng xanh?':'Bạn có một ý tưởng hay?'}</h2><p>Mình luôn vui khi được học hỏi và làm dự án cùng bạn.</p><p class="demo-note">Portfolio minh họa · Email mẫu</p></div>
+    <!-- CONTACT: example.com addresses are placeholders. Use an appropriate contact address before sharing. -->
+    <section class="contact container" id="contact" aria-labelledby="contact-title">
+      <div><p class="eyebrow">LET US SHARE IDEAS</p><h2 id="contact-title">${d.theme==='nature'?'Have a Green Idea?':'Have an Idea to Share?'}</h2><p>I enjoy learning from others and working on creative projects together.</p><p class="demo-note">Example portfolio · Placeholder email</p></div>
       <a class="button email" href="mailto:${d.mail}">${d.mail}</a>
     </section>
   </main>
-  <footer class="site-footer"><div class="container footer-row"><p>© 2026 ${d.name} · Một góc nhỏ, nhiều điều để khám phá.</p><a href="#dau-trang">Về đầu trang</a></div></footer>
+  <footer class="site-footer"><div class="container footer-row"><p>© 2026 ${d.name} · A little space with plenty to explore.</p><a href="#top">Back to Top</a></div></footer>
 </body>
 </html>
 `);
   write(`${d.slug}/assets/favicon.svg`,`<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${d.color}"/><circle cx="32" cy="32" r="15" fill="${d.theme==='coder'?'#101820':'#fff'}"/></svg>`);
   write(`${d.slug}/README.md`,`# ${d.name} — ${d.concept}
 
-Mẫu portfolio độc lập, chỉ dùng HTML và CSS. Mở **index.html** bằng trình duyệt, không cần cài đặt.
+An independent HTML and CSS portfolio. Open **index.html** in your browser. No installation is needed.
 
-## Cấu trúc
-- index.html: toàn bộ nội dung, các thẻ ngữ nghĩa, dự án và liên hệ.
-- style.css: bảng màu, nền tảng, responsive và phong cách riêng. Có chú thích tiếng Việt.
-- assets/: SVG minh họa gốc và font chữ dùng offline. SVG trong trang được đặt trực tiếp trong HTML để dễ mang sang Figma; bản SVG rời cũng có sẵn để thay thế.
+## Files
+- index.html: content, semantic HTML, projects, and contact links.
+- style.css: color variables, base styles, responsive layouts, and template details. Comments are in English.
+- assets/: original SVG illustrations and offline fonts. Inline SVG is editable in the HTML; separate SVG files are also provided.
 
-## Chỉnh sửa nhanh
-1. Thay tên ${d.name}, câu giới thiệu và nội dung dự án trong index.html.
-2. Thay màu --color, --bg, --accent ở đầu style.css.
-3. Thay minh họa: đổi khối SVG trong .hero-art hoặc .project-art thành thẻ img có src và alt phù hợp; ảnh nên để trong assets/.
-4. Thay email ${d.mail}. Địa chỉ example.com là minh họa. Liên kết mailto mở ứng dụng email, không gửi thư từ website.
-5. Mở ở màn hình rộng và màn hình 390px. Kiểm tra bàn phím Tab, menu, nút và mục mở rộng.
+## Quick customization
+1. Replace ${d.name}, the introduction, and the project content in index.html.
+2. Change --color, --bg, and --accent near the top of style.css.
+3. Replace the artwork block in .hero-art or .project-art with an img element. Set its src and alt, and keep your images in assets/.
+4. Replace ${d.mail}. example.com is a placeholder. A mailto link opens an email app; the website does not send messages.
+5. Test a wide screen and a 390px phone layout. Check Tab navigation, links, buttons, and expandable project details.
 
-## Bài thực hành
-- Mức 1: đổi thông tin cá nhân và màu chủ đạo.
-- Mức 2: thêm dự án thứ tư và một kỹ năng.
-- Mức 3: chỉnh bố cục điện thoại trong @media (max-width: 600px).
+## Practice tasks
+- Level 1: change the personal information and main colors.
+- Level 2: add a fourth project and another skill.
+- Level 3: adjust the phone layout in @media (max-width: 600px).
 
 ## Figma
 ${figma}
-Tìm khung ${d.name} / Desktop và ${d.name} / Mobile. Các mục Navigation, Hero, Projects, About, Journey, Contact tương ứng các phần cùng tên trong HTML. Bản thiết kế là mốc tham khảo; HTML có thêm nội dung mở rộng bằng details.
+Use the frame links below. Navigation, Hero, Projects, About, Journey, and Contact correspond to the HTML sections. Figma is a visual reference; HTML includes additional expandable project details.
 
-Nhân vật và dự án đều là nội dung minh họa cho lớp học. ${d.theme==='photo'?'Các tranh phong cảnh SVG là hình thay thế để học sinh tự đổi sang ảnh do mình chụp.':''}
+The characters and projects are fictional classroom examples. ${d.theme==='photo'?'Landscape SVG illustrations are placeholders that students can replace with their own photos.':''}
 `);
 }
 write('assets/favicon.svg','<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" rx="15" fill="#243a53"/><path d="M15 20h8v24h-8zm13 0h8v24h-8zm13 0h8v24h-8z" fill="#f9ca82"/></svg>');
@@ -312,13 +310,14 @@ write('style.css',`@import url('assets/fonts/fonts.css');
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f8fb;color:#23354b;font:1rem/1.7 'DM Sans',Arial,sans-serif}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid #a73d31;outline-offset:5px}h1,h2,h3,p{margin-top:0}.wrap{width:min(1160px,calc(100% - 3rem));margin:auto}.top{border-bottom:1px solid #dce2eb}.top .wrap{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-weight:700;font-size:1.3rem;text-decoration:none;letter-spacing:-.04em}.top nav{display:flex;gap:24px;font-size:.9rem}.top nav a{padding:12px 0}.intro{padding:72px 0 48px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.82rem;font-weight:700;color:#82603d}h1{font-size:clamp(2.8rem,5vw,4.7rem);line-height:1.13;letter-spacing:-.055em;margin-bottom:24px}h1 em{font-family:'Lora',Georgia,serif;font-weight:400;color:#a73d31}.lead{max-width:53ch;color:#55657a;font-size:1.05rem}.intro-side{padding:28px;border-left:3px solid #e5b675}.intro-side p{margin-bottom:14px}.pill{display:inline-block;border:1px solid #c6d0dc;padding:5px 11px;border-radius:30px;margin:4px 4px 0 0;font-size:.83rem}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border:1px solid #23354b;border-radius:6px;text-decoration:none;font-weight:700;background:#23354b;color:#fff}.button.light{background:transparent;color:#23354b}.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.section-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #dce2eb;padding-top:28px;margin-bottom:24px;gap:20px}.section-head h2{font-size:1.5rem;letter-spacing:-.03em;margin:0}.section-head p{font-size:.9rem;color:#55657a;margin:0}.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}.card{grid-column:span 3;border:1px solid #dce2eb;border-radius:12px;overflow:hidden;background:#fff}.card:last-child{grid-column:span 6;display:grid;grid-template-columns:1fr 1fr}.preview{display:block;position:relative;overflow:hidden;aspect-ratio:16/10;padding:32px;isolation:isolate;text-decoration:none}.preview:hover .mini{transform:translateY(-5px)}.mini{position:relative;z-index:1;width:100%;height:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;transition:transform .25s}.mini .art{min-width:0}.mini svg{width:100%;height:auto;display:block}.mini .mini-name{font-size:.7rem;margin-bottom:15px;font-weight:700}.mini h3{font-size:clamp(1.3rem,2.1vw,1.85rem);line-height:1.25;letter-spacing:-.04em}.mini em{font-weight:400}.mini .mini-line{height:5px;width:80%;background:currentColor;opacity:.2;margin-top:8px}.mini .mini-button{display:block;width:90px;height:19px;background:currentColor;margin-top:16px;border-radius:20px}.card-body{padding:25px 28px}.card-body h3{font-size:1.5rem;letter-spacing:-.03em;margin-bottom:8px}.card-body p{color:#55657a}.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.badge{font-size:.78rem;border:1px solid #c6d0dc;padding:3px 10px;border-radius:20px;white-space:nowrap}.card .links{margin-top:18px}.small-link{font-size:.9rem;padding:10px 0}.guide{display:grid;grid-template-columns:1fr 1fr;gap:50px;background:#e9eff6;border-radius:12px;padding:40px;margin:50px 0}.guide h2{font:400 2rem/1.3 'Lora',Georgia,serif}.guide ol{margin:0;padding-left:22px}.guide li{padding:6px 0}.footer{padding:24px 0;border-top:1px solid #dce2eb;font-size:.88rem;color:#55657a;display:flex;justify-content:space-between;gap:24px}.minimal .preview{background:#eae4f5;color:#493969}.minimal .art{background:#d9cdef;border-radius:50% 50% 3px 3px}.creative .preview{background:#ffe15b;color:#202020}.creative .art{border:2px solid #202020;box-shadow:5px 5px 0 #202020;transform:rotate(4deg)}.coder .preview{background:#101820;color:#78f0bf}.photo .preview{background:#e2eff5;color:#234658}.nature .preview{background:#deebd5;color:#27634a}.nature .art{border-radius:50% 50% 4px 4px;overflow:hidden}.card:last-child .preview{aspect-ratio:auto;min-height:300px}.callout{font-size:.85rem;color:#55657a}.mini h3 br{display:none}.mini .mini-name br{display:none}@media(max-width:700px){.intro{grid-template-columns:1fr;gap:20px;padding-top:40px}.intro-side{padding:15px 20px}.grid{grid-template-columns:1fr}.card,.card:last-child{grid-column:auto;display:block}.guide{grid-template-columns:1fr;padding:25px;gap:10px}.section-head{display:block}.section-head p{margin-top:8px}.top .wrap{padding:14px 0;flex-wrap:wrap;gap:0}.top nav{gap:20px}.preview{padding:25px}.mini h3{font-size:1.5rem}.footer{display:block}.card:last-child .preview{min-height:0;aspect-ratio:16/10}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 `);
 write('index.html',`<!DOCTYPE html>
-<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Bộ 5 portfolio HTML CSS tiếng Việt dành cho học sinh cấp 2: mã nguồn, Figma, responsive và bài tập thực hành."><title>5 Portfolio | Xưởng web học sinh</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head>
-<body><header class="top"><div class="wrap"><a href="index.html" class="logo">xưởng web / portfolio</a><nav aria-label="Điều hướng"><a href="#bo-suu-tap">Bộ sưu tập</a><a href="#bat-dau">Cách bắt đầu</a><a href="${figma}" target="_blank" rel="noopener noreferrer">Figma</a></nav></div></header>
-<main class="wrap"><section class="intro"><div><p class="eyebrow">Dành cho những nhà sáng tạo nhỏ</p><h1>Một portfolio.<br><em>Rất nhiều chất riêng.</em></h1><p class="lead">5 mẫu website để kể câu chuyện của chính em. Chọn một phong cách, mở mã nguồn và bắt đầu biến ý tưởng thành trang web đầu tiên.</p><div class="links"><a class="button" href="#bo-suu-tap">Khám phá 5 mẫu</a><a class="button light" href="downloads/5-portfolio-html-css.zip" download>Tải trọn bộ mã nguồn</a></div></div><aside class="intro-side"><p><strong>Thiết kế xong. Sẵn sàng thực hành.</strong></p><p>Mỗi mẫu có giao diện máy tính và điện thoại, thiết kế Figma cùng hướng dẫn chỉnh sửa bằng tiếng Việt.</p><span class="pill">HTML + CSS thuần</span><span class="pill">Chạy offline</span><span class="pill">Không cần cài đặt</span></aside></section>
-<section id="bo-suu-tap" aria-labelledby="collection-title"><div class="section-head"><h2 id="collection-title">Chọn phong cách của em</h2><p>5 cá tính · 5 cách kể chuyện</p></div><div class="grid">${data.map(d=>`<article class="card ${d.theme}"><a href="${d.slug}/index.html" class="preview" aria-label="Xem portfolio ${d.name}"><div class="mini"><div><p class="mini-name">${d.name.toUpperCase()}</p><h3>${d.title}</h3><div class="mini-line"></div><div class="mini-line"></div><span class="mini-button"></span></div><div class="art">${art({minimal:'portrait',creative:'shapes',coder:'code',photo:'sea',nature:'garden'}[d.theme],d.color,d.accent)}</div></div></a><div class="card-body"><div class="card-top"><h3>${d.name}</h3><span class="badge">${d.level}</span></div><p>${d.concept}. ${d.intro}</p><div class="links"><a class="button" href="${d.slug}/index.html">Xem mẫu</a><a class="small-link" href="downloads/${d.slug}.zip" download>Tải mã nguồn</a><a class="small-link" href="${figma}" target="_blank" rel="noopener noreferrer">Mở Figma</a></div></div></article>`).join('')}</div></section>
-<section class="guide" id="bat-dau" aria-labelledby="start-title"><div><p class="eyebrow">Bắt đầu trong vài phút</p><h2>Từ một mẫu có sẵn<br>đến một góc của riêng em.</h2><p>Không cần tài khoản, thư viện hay công cụ build. Chỉ cần trình duyệt và một trình soạn thảo mã.</p><a href="HUONG-DAN.html">Đọc hướng dẫn & bài tập</a></div><ol><li><strong>Chọn và tải mẫu.</strong> Giải nén thư mục vừa tải về.</li><li><strong>Mở index.html.</strong> Xem kết quả ngay trên trình duyệt.</li><li><strong>Sửa HTML và CSS.</strong> Thay tên, dự án, hình ảnh và màu sắc.</li><li><strong>Thu nhỏ cửa sổ.</strong> Kiểm tra trang trên màn hình điện thoại.</li><li><strong>Giới thiệu sản phẩm.</strong> Kể với cả lớp một điều em đã tự thay đổi.</li></ol></section><p class="callout">Các nhân vật và dự án là nội dung minh họa. Tất cả tranh SVG có sẵn trong mã nguồn; em có thể thay bằng hình do mình tạo.</p></main>
-<footer class="wrap footer"><p>Xưởng web học sinh · Học bằng cách tự tay làm.</p><a href="${figma}" target="_blank" rel="noopener noreferrer">Bộ thiết kế Figma</a></footer></body></html>`);
-write('HUONG-DAN.html',`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hướng dẫn thực hành portfolio</title><link rel="stylesheet" href="style.css"></head><body><main class="wrap" style="max-width:850px;padding-block:48px"><a href="index.html">Về bộ sưu tập</a><p class="eyebrow" style="margin-top:32px">Tài liệu dành cho giáo viên & học sinh</p><h1 style="font-size:3rem">Tự tay làm<br>portfolio đầu tiên.</h1><p>Chọn một trong năm mẫu, tải ZIP và giải nén. Mở <strong>index.html</strong> bằng Chrome, Edge hoặc Firefox. Mở <strong>index.html</strong> và <strong>style.css</strong> trong trình soạn thảo để sửa mã, lưu rồi tải lại trình duyệt.</p><h2>Các tệp cần biết</h2><ul><li><strong>index.html:</strong> nội dung, menu, giới thiệu, dự án, hành trình và liên hệ.</li><li><strong>style.css:</strong> bảng màu ở :root, bố cục và quy tắc @media cho điện thoại.</li><li><strong>assets:</strong> tranh SVG gốc, favicon và phông chữ offline.</li><li><strong>README.md:</strong> hướng dẫn riêng và bài tập của từng mẫu.</li></ul><h2>Gợi ý 4 buổi học</h2><ol><li><strong>Buổi 1 — Nội dung (45–60 phút):</strong> tìm các thẻ h1, h2, p, a; thay tên và câu chuyện; sửa ba dự án.</li><li><strong>Buổi 2 — Phong cách (45–60 phút):</strong> nhận biết class; đổi màu CSS; chỉnh font-size, padding và gap.</li><li><strong>Buổi 3 — Bố cục (45–60 phút):</strong> thử Grid/Flexbox; thêm dự án thứ tư; kiểm tra @media ở 600px.</li><li><strong>Buổi 4 — Hoàn thiện (45–60 phút):</strong> kiểm tra liên kết, thao tác bàn phím, đọc lại nội dung và thuyết trình.</li></ol><h2>Làm việc với Figma</h2><p><a href="${figma}" target="_blank" rel="noopener noreferrer">Mở bộ thiết kế Figma</a>. Mỗi mẫu có khung Desktop 1280px và Mobile 390px. Có thể sao chép file về Drafts để thực hành. Nội dung và hình minh họa được tạo thành các lớp chỉnh sửa; các thẻ và nút được tổ chức thành component. Tìm các phần Navigation, Hero, Projects, About, Journey và Contact để đối chiếu với HTML.</p><h2>Thay hình minh họa</h2><p>Trong HTML, tìm khối SVG trong .hero-art hoặc .project-art. Thay bằng thẻ img trỏ đến tệp trong assets, thêm alt mô tả nội dung. Các SVG rời cũng được lưu trong assets để tham khảo. Mẫu Khánh Linh dùng tranh phong cảnh SVG thay cho ảnh; học sinh có thể thay bằng ảnh tự chụp.</p><h2>Liên hệ hoạt động thế nào?</h2><p>Liên kết mailto mở ứng dụng email trên thiết bị. Website không có máy chủ nhận thư. Các địa chỉ example.com là địa chỉ mẫu và cần được thay trước khi sử dụng.</p><h2>Tiêu chí tự kiểm tra</h2><ul><li>Có một tiêu đề chính, nội dung của riêng em và ít nhất ba dự án.</li><li>Menu đi đến đúng mục; mỗi dự án mở được phần ý tưởng thực hiện.</li><li>Ở chiều rộng 390px, nội dung đọc được và không phải cuộn ngang.</li><li>Dùng phím Tab đi được qua các liên kết và mục mở rộng.</li><li>Hình có mô tả; chữ đủ tương phản; không có liên kết hỏng.</li></ul><p>Nhân vật, dự án và hành trình trong mẫu là hư cấu cho mục đích giảng dạy. HTML/CSS và tranh SVG gốc được phép sao chép, sửa và sử dụng theo giấy phép MIT; phông chữ có giấy phép riêng trong assets/fonts.</p><a class="button" href="downloads/5-portfolio-html-css.zip" download>Tải trọn bộ</a></main></body></html>`);
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Five editable HTML and CSS portfolios for middle school students, with source code, Figma references, responsive layouts, and practice tasks."><title>5 Portfolios | Student Web Studio</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><div class="wrap"><a href="index.html" class="logo">student web studio / portfolio</a><nav aria-label="Navigation"><a href="#collection">Collection</a><a href="#getting-started">Getting Started</a><a href="${figma}" target="_blank" rel="noopener noreferrer">Figma</a></nav></div></header>
+<main class="wrap"><section class="intro"><div><p class="eyebrow">For young creators</p><h1>One portfolio.<br><em>Make it your own.</em></h1><p class="lead">Five website templates to tell your own story. Choose a style, open the source files, and start turning your ideas into a personal website.</p><div class="links"><a class="button" href="#collection">Explore the Templates</a><a class="button light" href="downloads/5-portfolio-html-css.zip" download>Download All Source Files</a></div></div><aside class="intro-side"><p><strong>Designed and ready to customize.</strong></p><p>Each template includes desktop and mobile layouts, Figma references, and editing instructions in English.</p><span class="pill">Plain HTML + CSS</span><span class="pill">Works offline</span><span class="pill">No installation needed</span></aside></section>
+<section id="collection" aria-labelledby="collection-title"><div class="section-head"><h2 id="collection-title">Choose Your Style</h2><p>Five styles · Five ways to tell your story</p></div><div class="grid">${data.map(d=>`<article class="card ${d.theme}"><a href="${d.slug}/index.html" class="preview" aria-label="View portfolio ${d.name}"><div class="mini"><div><p class="mini-name">${d.name.toUpperCase()}</p><h3>${d.title}</h3><div class="mini-line"></div><div class="mini-line"></div><span class="mini-button"></span></div><div class="art">${art({minimal:'portrait',creative:'shapes',coder:'code',photo:'sea',nature:'garden'}[d.theme],d.color,d.accent)}</div></div></a><div class="card-body"><div class="card-top"><h3>${d.name}</h3><span class="badge">${d.level}</span></div><p>${d.concept}. ${d.intro}</p><div class="links"><a class="button" href="${d.slug}/index.html">View Template</a><a class="small-link" href="downloads/${d.slug}.zip" download>Download Source</a><a class="small-link" href="${figma}" target="_blank" rel="noopener noreferrer">Open Figma</a></div></div></article>`).join('')}</div></section>
+<section class="guide" id="getting-started" aria-labelledby="start-title"><div><p class="eyebrow">Get started in minutes</p><h2>From a starting template<br>to a space of your own.</h2><p>All you need is a browser and a plain text editor. No account, framework, or build tool is required.</p><a href="GUIDE.html">Read the Guide and Assignment</a></div><ol><li><strong>Choose and download a template.</strong> Unzip the downloaded folder.</li><li><strong>Open index.html.</strong> View the page in your browser.</li><li><strong>Edit the HTML and CSS.</strong> Change the name, projects, images, and colors.</li><li><strong>Resize the browser window.</strong> Check the layout at a phone size.</li><li><strong>Share your work.</strong> Show your class one thing you changed yourself.</li></ol></section><p class="callout">The characters and projects are examples. All SVG artwork is included in the source; replace it with your own images.</p></main>
+<footer class="wrap footer"><p>Student Web Studio · Learning by making.</p><a href="${figma}" target="_blank" rel="noopener noreferrer">Figma Design Collection</a></footer></body></html>`);
+write('GUIDE.html',guideHtml(figma));
+write('HUONG-DAN.html','<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0;url=GUIDE.html"><title>Portfolio Guide</title></head><body><h1>Portfolio Guide</h1><p><a href="GUIDE.html">Open the English project guide</a></p></body></html>');
 write('design-data.json',JSON.stringify(data,null,2));
-write('FIGMA.txt',`Bộ thiết kế Figma: ${figma}\n5 mẫu, mỗi mẫu có bản Desktop và Mobile.\n`);
-console.log('Đã tạo 5 portfolio và trang bộ sưu tập.');
+write('FIGMA.txt',`Figma Design Collection: ${figma}\nFive templates, each with desktop and mobile references.\n`);
+console.log('Created five portfolios and the collection page.');
