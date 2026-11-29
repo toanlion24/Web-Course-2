@@ -1,0 +1,302 @@
+[
+  {
+    "slug": "01-an-nhien",
+    "theme": "minimal",
+    "name": "An Nhiên",
+    "brand": "an nhiên.",
+    "title": "Những điều nhỏ.<br><em>Ước mơ lớn.</em>",
+    "plain": "Những điều nhỏ. Ước mơ lớn.",
+    "eyebrow": "XIN CHÀO, MÌNH LÀ AN NHIÊN",
+    "intro": "Một học sinh thích đọc sách, vẽ những điều dễ thương và biến ý tưởng thành trang web.",
+    "note": "Học một điều mới, mỗi ngày.",
+    "about": "Tò mò là cách mình lớn lên.",
+    "bio": "Mình tin một ý tưởng nhỏ cũng có thể mang đến niềm vui. Sau giờ học, mình thường đọc truyện, ghi lại những điều thú vị và thử thiết kế một thứ mới. Đây là góc nhỏ lưu giữ những gì mình đang học và làm.",
+    "skills": [
+      "HTML cơ bản",
+      "CSS & màu sắc",
+      "Viết sáng tạo",
+      "Làm việc nhóm"
+    ],
+    "level": "Dễ bắt đầu",
+    "concept": "Tối giản · Tím lavender",
+    "color": "#7354bb",
+    "bg": "#f8f7fc",
+    "ink": "#252035",
+    "accent": "#e9e1fa",
+    "projects": [
+      [
+        "Góc sách của mình",
+        "HTML · CSS",
+        "Một trang giới thiệu ba cuốn sách yêu thích, có bìa sách, lời giới thiệu và góc cảm nhận.",
+        "books"
+      ],
+      [
+        "Một tuần nhiều màu",
+        "THIẾT KẾ",
+        "Thời khóa biểu trực quan giúp mình cân bằng việc học, đọc sách và các hoạt động yêu thích.",
+        "planner"
+      ],
+      [
+        "Lớp mình thật vui",
+        "HTML · CSS",
+        "Trang giới thiệu lớp với câu chuyện, nội quy và những hoạt động đáng nhớ.",
+        "school"
+      ]
+    ],
+    "activities": [
+      [
+        "Bắt đầu từ tò mò",
+        "Tìm hiểu cách một trang web được tạo ra."
+      ],
+      [
+        "Tự tay thực hành",
+        "Viết HTML và thử phối màu bằng CSS."
+      ],
+      [
+        "Chia sẻ cùng bạn bè",
+        "Nhận góp ý và sửa từng chi tiết nhỏ."
+      ]
+    ],
+    "mail": "annhien@example.com"
+  },
+  {
+    "slug": "02-minh-anh",
+    "theme": "creative",
+    "name": "Minh Anh",
+    "brand": "MA / STUDIO",
+    "title": "Ý tưởng nhỏ.<br><em>Sắc màu lớn!</em>",
+    "plain": "Ý tưởng nhỏ. Sắc màu lớn!",
+    "eyebrow": "MINH ANH — GÓC SÁNG TẠO",
+    "intro": "Mình thích vẽ, thích thử và thích làm mọi thứ theo cách thật nhiều màu sắc.",
+    "note": "Luôn có chỗ cho một ý tưởng mới.",
+    "about": "Thích thử. Thích sai. Thích làm lại.",
+    "bio": "Một cuốn sổ phác thảo, vài cây bút màu và rất nhiều câu hỏi “nếu như…”. Đó là cách mình bắt đầu mỗi dự án. Mình đang học cách kết hợp hình khối, chữ và màu để kể những câu chuyện của riêng mình.",
+    "skills": [
+      "Phối màu",
+      "Vẽ minh họa",
+      "Typography",
+      "HTML & CSS"
+    ],
+    "level": "Cơ bản",
+    "concept": "Nổi bật · Vàng & hồng",
+    "color": "#c43857",
+    "bg": "#fffdf4",
+    "ink": "#202020",
+    "accent": "#ffe15b",
+    "projects": [
+      [
+        "Ngày hội sáng tạo",
+        "POSTER",
+        "Bộ poster ngày hội của lớp với hình khối đơn giản và những gam màu vui nhộn.",
+        "poster"
+      ],
+      [
+        "Bảng cảm xúc",
+        "MINH HỌA",
+        "Những nhân vật nhỏ thể hiện niềm vui, sự tò mò và lòng can đảm thử điều mới.",
+        "shapes"
+      ],
+      [
+        "Câu lạc bộ sắc màu",
+        "HTML · CSS",
+        "Trang giới thiệu câu lạc bộ mỹ thuật với lịch hoạt động và các sản phẩm của thành viên.",
+        "studio"
+      ]
+    ],
+    "activities": [
+      [
+        "Nhặt nhạnh ý tưởng",
+        "Ghi lại những màu sắc và câu chuyện quanh mình."
+      ],
+      [
+        "Phác thảo thật nhiều",
+        "Vẽ ít nhất ba cách thể hiện cho mỗi ý tưởng."
+      ],
+      [
+        "Biến thành sản phẩm",
+        "Chọn một phương án, hoàn thiện và chia sẻ."
+      ]
+    ],
+    "mail": "minhanh@example.com"
+  },
+  {
+    "slug": "03-gia-huy",
+    "theme": "coder",
+    "name": "Gia Huy",
+    "brand": "<gia.huy />",
+    "title": "Mình viết code.<br><em>Và cả ước mơ.</em>",
+    "plain": "Mình viết code. Và cả ước mơ.",
+    "eyebrow": "HELLO WORLD / GIA HUY",
+    "intro": "Một người thích giải câu đố, tìm hiểu công nghệ và xây những trang web có ích từ những dòng code đầu tiên.",
+    "note": "Đang học: CSS Grid & responsive.",
+    "about": "Mỗi lỗi sai là một bài học mới.",
+    "bio": "Mình bắt đầu với câu hỏi “Nút này hoạt động như thế nào?”. Từ những khối lệnh Scratch đến HTML và CSS, mình thích cảm giác tự làm được một sản phẩm chạy trên trình duyệt. Mục tiêu tiếp theo: làm web dễ dùng hơn trên điện thoại.",
+    "skills": [
+      "HTML5",
+      "CSS3",
+      "Scratch",
+      "Giải quyết vấn đề"
+    ],
+    "level": "Cơ bản → khá",
+    "concept": "Công nghệ · Đen & mint",
+    "color": "#78f0bf",
+    "bg": "#101820",
+    "ink": "#f1f7fa",
+    "accent": "#1b2c35",
+    "projects": [
+      [
+        "Trang web đầu tiên",
+        "HTML · CSS",
+        "Portfolio giới thiệu bản thân với bố cục rõ ràng, điều hướng và thiết kế cho điện thoại.",
+        "code"
+      ],
+      [
+        "Vũ trụ Scratch",
+        "SCRATCH",
+        "Ý tưởng trò chơi khám phá các hành tinh, luyện tư duy điều kiện và vòng lặp.",
+        "space"
+      ],
+      [
+        "Lịch học thông minh",
+        "HTML · CSS",
+        "Giao diện lịch học theo tuần được sắp xếp bằng CSS Grid và nhãn màu cho từng môn.",
+        "planner"
+      ]
+    ],
+    "activities": [
+      [
+        "Khởi động với Scratch",
+        "Học tư duy logic qua các khối lệnh."
+      ],
+      [
+        "Làm quen HTML & CSS",
+        "Tự xây trang đầu tiên và chỉnh từng khoảng cách."
+      ],
+      [
+        "Tiếp tục khám phá",
+        "Tập đọc lỗi và thiết kế giao diện responsive."
+      ]
+    ],
+    "mail": "giahuy@example.com"
+  },
+  {
+    "slug": "04-khanh-linh",
+    "theme": "photo",
+    "name": "Khánh Linh",
+    "brand": "LINH / A LITTLE FRAME",
+    "title": "Nhìn chậm lại.<br><em>Thấy nhiều hơn.</em>",
+    "plain": "Nhìn chậm lại. Thấy nhiều hơn.",
+    "eyebrow": "GÓC NHÌN CỦA KHÁNH LINH",
+    "intro": "Mình lưu lại những khoảng trời, góc phố và khoảnh khắc bình thường theo một cách thật riêng.",
+    "note": "Những góc nhìn đang lớn lên.",
+    "about": "Một khung hình, một câu chuyện.",
+    "bio": "Mình thích đi bộ chậm, quan sát ánh sáng thay đổi và tìm những chi tiết thường bị bỏ qua. Góc portfolio này là nơi mình tập kể chuyện bằng hình ảnh, bố cục và những dòng ghi chú ngắn.",
+    "skills": [
+      "Quan sát ánh sáng",
+      "Bố cục hình ảnh",
+      "Kể chuyện",
+      "HTML & CSS"
+    ],
+    "level": "Khá",
+    "concept": "Tạp chí · Xanh trời & cam",
+    "color": "#bd4a27",
+    "bg": "#f5f9fc",
+    "ink": "#162d3c",
+    "accent": "#dcebf3",
+    "projects": [
+      [
+        "Một chiều bên biển",
+        "PHONG CẢNH",
+        "Thử nghiệm bố cục với đường chân trời thấp, màu xanh của biển và điểm nhấn mặt trời.",
+        "sea"
+      ],
+      [
+        "Thành phố thức giấc",
+        "ĐỜI THƯỜNG",
+        "Ghi lại nhịp điệu của các mái nhà, cửa sổ và ánh nắng đầu ngày.",
+        "city"
+      ],
+      [
+        "Khoảng xanh nhỏ",
+        "THIÊN NHIÊN",
+        "Quan sát hình dáng của lá và những lớp không gian xanh trong một khu vườn.",
+        "garden"
+      ]
+    ],
+    "activities": [
+      [
+        "Quan sát",
+        "Tìm một chủ đề nhỏ trong cuộc sống thường ngày."
+      ],
+      [
+        "Chọn góc nhìn",
+        "Thử bố cục gần, xa và những khoảng trống."
+      ],
+      [
+        "Kể lại câu chuyện",
+        "Chọn hình và viết vài dòng về điều mình nhìn thấy."
+      ]
+    ],
+    "mail": "khanhlinh@example.com"
+  },
+  {
+    "slug": "05-bao-nam",
+    "theme": "nature",
+    "name": "Bảo Nam",
+    "brand": "nam & những mầm xanh",
+    "title": "Lớn lên cùng<br><em>những điều xanh.</em>",
+    "plain": "Lớn lên cùng những điều xanh.",
+    "eyebrow": "NHẬT KÝ XANH CỦA BẢO NAM",
+    "intro": "Mình thích cây cối, những thí nghiệm nhỏ và các ý tưởng giúp trường học xanh hơn mỗi ngày.",
+    "note": "Bắt đầu từ một hạt mầm.",
+    "about": "Việc nhỏ hôm nay, thay đổi ngày mai.",
+    "bio": "Chăm một chậu cây giúp mình học cách kiên nhẫn. Làm một dự án nhóm giúp mình hiểu sức mạnh của những hành động nhỏ. Mình ghi lại ở đây các thử nghiệm, hoạt động và điều học được trên hành trình sống xanh.",
+    "skills": [
+      "Quan sát khoa học",
+      "Chăm sóc cây",
+      "Thuyết trình",
+      "HTML & CSS"
+    ],
+    "level": "Cơ bản → khá",
+    "concept": "Tự nhiên · Xanh lá",
+    "color": "#27634a",
+    "bg": "#f3f7ef",
+    "ink": "#20382c",
+    "accent": "#dce9ce",
+    "projects": [
+      [
+        "Vườn nhỏ bên cửa sổ",
+        "NHẬT KÝ",
+        "Theo dõi một chậu cây từ lúc gieo hạt, ghi nhận ánh sáng, lượng nước và sự thay đổi.",
+        "garden"
+      ],
+      [
+        "Một tuần ít nhựa",
+        "HOẠT ĐỘNG",
+        "Bảng ý tưởng về các đồ dùng có thể tái sử dụng trong sinh hoạt hằng ngày ở lớp.",
+        "eco"
+      ],
+      [
+        "Góc xanh của lớp",
+        "HTML · CSS",
+        "Trang web giới thiệu kế hoạch chăm cây, phân công các nhóm và ghi lại hoạt động.",
+        "school"
+      ]
+    ],
+    "activities": [
+      [
+        "Đặt câu hỏi",
+        "Điều gì có thể làm cho góc học tập xanh hơn?"
+      ],
+      [
+        "Thử từ việc nhỏ",
+        "Gieo hạt, quan sát và ghi chép mỗi tuần."
+      ],
+      [
+        "Rủ bạn cùng làm",
+        "Chia sẻ cách làm và cùng chăm góc xanh của lớp."
+      ]
+    ],
+    "mail": "baonam@example.com"
+  }
+]

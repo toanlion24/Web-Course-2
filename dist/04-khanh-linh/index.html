@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio mẫu của Khánh Linh: giới thiệu bản thân, kỹ năng, dự án và hành trình học tập. Mẫu HTML CSS cho học sinh.">
+  <meta name="theme-color" content="#f5f9fc">
+  <title>Khánh Linh | Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="dau-trang">
+  <a class="skip-link" href="#noi-dung">Chuyển đến nội dung chính</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Điều hướng chính">
+      <a class="brand" href="#dau-trang" aria-label="Khánh Linh — về đầu trang">LINH / A LITTLE FRAME</a>
+      <div class="nav-links"><a href="#gioi-thieu">Về mình</a><a href="#du-an">Dự án</a><a href="#lien-he">Liên hệ</a></div>
+    </nav>
+  </header>
+  <main id="noi-dung">
+    <!-- HERO: thay tên, câu giới thiệu và chân dung bằng nội dung của em. -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">GÓC NHÌN CỦA KHÁNH LINH</p>
+        <h1 id="hero-title">Nhìn chậm lại.<br><em>Thấy nhiều hơn.</em></h1>
+        <p class="intro">Mình lưu lại những khoảng trời, góc phố và khoảnh khắc bình thường theo một cách thật riêng.</p>
+        <div class="actions"><a class="button" href="#du-an">Khám phá dự án</a><a class="button secondary" href="#gioi-thieu">Làm quen với mình</a></div>
+      </div>
+      <figure class="hero-art">
+        <div role="img" aria-label="Phong cảnh biển minh họa bằng vector"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#dcebf3"/><rect width="800" height="600" fill="#c0e0ed"/><circle cx="565" cy="165" r="78" fill="#f9ad6e"/><path d="M0 310h800v290H0" fill="#4f95a5"/><path d="M0 392q180-80 400 0t400 0v208H0" fill="#247788"/><path d="M0 510q250-120 500-28t300-32v150H0" fill="#eecda3"/><path d="m168 420 66-140 66 140Z" fill="#fff6dc"/><path d="M227 280v163m-79-5h163l-25 25H173Z" fill="#244d60" stroke="#244d60" stroke-width="5"/></svg></div>
+        <figcaption>Những góc nhìn đang lớn lên.<span> Minh họa SVG · Có thể thay bằng ảnh của em</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- DỰ ÁN: details/summary mở nội dung bằng HTML, không cần JavaScript. -->
+    <section class="section container" id="du-an" aria-labelledby="work-title">
+      <div class="section-heading"><h2 id="work-title">Những khung hình nhỏ</h2><p>Bộ sưu tập mẫu · Tranh phong cảnh SVG</p></div>
+      <div class="projects">
+        <!-- Dự án 1: thay tiêu đề, mô tả và hình minh họa tại đây. -->
+        <article class="project">
+          <div class="project-art" role="img" aria-label="Minh họa cho Một chiều bên biển"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#dcebf3"/><rect width="800" height="600" fill="#c0e0ed"/><circle cx="565" cy="165" r="78" fill="#f9ad6e"/><path d="M0 310h800v290H0" fill="#4f95a5"/><path d="M0 392q180-80 400 0t400 0v208H0" fill="#247788"/><path d="M0 510q250-120 500-28t300-32v150H0" fill="#eecda3"/><path d="m168 420 66-140 66 140Z" fill="#fff6dc"/><path d="M227 280v163m-79-5h163l-25 25H173Z" fill="#244d60" stroke="#244d60" stroke-width="5"/></svg></div>
+          <div class="project-body">
+            <p class="category">PHONG CẢNH</p>
+            <h3>Một chiều bên biển</h3>
+            <p>Thử nghiệm bố cục với đường chân trời thấp, màu xanh của biển và điểm nhấn mặt trời.</p>
+            <details>
+              <summary>Xem ý tưởng thực hiện</summary>
+              <p><strong>Mục tiêu:</strong> Thử nghiệm bố cục với đường chân trời thấp, màu xanh của biển và điểm nhấn mặt trời.</p>
+              <p><strong>Cách làm:</strong> phác thảo bố cục trên giấy, viết nội dung bằng HTML, dùng CSS để chỉnh màu và thử lại trên điện thoại.</p>
+              <p><strong>Điều học được:</strong> Quan sát ánh sáng và cách trình bày một ý tưởng rõ ràng.</p>
+            </details>
+          </div>
+        </article>
+
+        <!-- Dự án 2: thay tiêu đề, mô tả và hình minh họa tại đây. -->
+        <article class="project">
+          <div class="project-art" role="img" aria-label="Minh họa cho Thành phố thức giấc"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#dcebf3"/><rect width="800" height="600" fill="#f5d6b7"/><circle cx="627" cy="130" r="71" fill="#f29f77"/><path d="M0 450h800v150H0" fill="#263e51"/><path d="M85 450V200h145v250m35 0V120h150v330m35 0V240h135v210m30 0V180h120v270" fill="#688c9a"/><path d="M265 120h150v330H265" fill="#ba6e53"/><g fill="#ffe8b4"><path d="M107 238h32v44h-32Zm0 80h32v44h-32Zm64-80h32v44h-32Zm0 80h32v44h-32ZM296 164h32v44h-32Zm58 0h32v44h-32Zm-58 80h32v44h-32Zm58 0h32v44h-32ZM478 281h30v42h-30Zm52 0h30v42h-30Z"/></g><path d="M340 450v150" stroke="#edc798" stroke-width="7"/></svg></div>
+          <div class="project-body">
+            <p class="category">ĐỜI THƯỜNG</p>
+            <h3>Thành phố thức giấc</h3>
+            <p>Ghi lại nhịp điệu của các mái nhà, cửa sổ và ánh nắng đầu ngày.</p>
+            <details>
+              <summary>Xem ý tưởng thực hiện</summary>
+              <p><strong>Mục tiêu:</strong> Ghi lại nhịp điệu của các mái nhà, cửa sổ và ánh nắng đầu ngày.</p>
+              <p><strong>Cách làm:</strong> phác thảo bố cục trên giấy, viết nội dung bằng HTML, dùng CSS để chỉnh màu và thử lại trên điện thoại.</p>
+              <p><strong>Điều học được:</strong> Bố cục hình ảnh và cách trình bày một ý tưởng rõ ràng.</p>
+            </details>
+          </div>
+        </article>
+
+        <!-- Dự án 3: thay tiêu đề, mô tả và hình minh họa tại đây. -->
+        <article class="project">
+          <div class="project-art" role="img" aria-label="Minh họa cho Khoảng xanh nhỏ"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#dcebf3"/><circle cx="650" cy="118" r="63" fill="#f3cf73"/><path d="M0 440q140-130 310-42t490-70v272H0" fill="#9ec18a"/><path d="M0 530q270-180 800-52v122H0" fill="#659972"/><path d="M406 445V194" stroke="#315e43" stroke-width="12" stroke-linecap="round"/><path d="M402 300Q230 300 254 154q148 3 148 146m9 64Q577 360 556 212q-145-1-145 152" fill="#387b51"/><path d="m305 419 28 140h151l30-140Z" fill="#d58b62"/><path d="M293 419h231v28H293" fill="#b86f4f"/><path d="m278 187 125 113m134-56L414 361" stroke="#a0c68c" stroke-width="5"/></svg></div>
+          <div class="project-body">
+            <p class="category">THIÊN NHIÊN</p>
+            <h3>Khoảng xanh nhỏ</h3>
+            <p>Quan sát hình dáng của lá và những lớp không gian xanh trong một khu vườn.</p>
+            <details>
+              <summary>Xem ý tưởng thực hiện</summary>
+              <p><strong>Mục tiêu:</strong> Quan sát hình dáng của lá và những lớp không gian xanh trong một khu vườn.</p>
+              <p><strong>Cách làm:</strong> phác thảo bố cục trên giấy, viết nội dung bằng HTML, dùng CSS để chỉnh màu và thử lại trên điện thoại.</p>
+              <p><strong>Điều học được:</strong> Kể chuyện và cách trình bày một ý tưởng rõ ràng.</p>
+            </details>
+          </div>
+        </article></div>
+    </section>
+    <!-- GIỚI THIỆU: kể câu chuyện của chính em. -->
+    <section class="section about container" id="gioi-thieu" aria-labelledby="about-title">
+      <div><p class="eyebrow">MỘT CHÚT VỀ MÌNH</p><h2 id="about-title">Một khung hình, một câu chuyện.</h2></div>
+      <div><p>Mình thích đi bộ chậm, quan sát ánh sáng thay đổi và tìm những chi tiết thường bị bỏ qua. Góc portfolio này là nơi mình tập kể chuyện bằng hình ảnh, bố cục và những dòng ghi chú ngắn.</p><h3>Mình đang học & thực hành</h3><ul class="tags"><li>Quan sát ánh sáng</li><li>Bố cục hình ảnh</li><li>Kể chuyện</li><li>HTML & CSS</li></ul></div>
+    </section>
+    <section class="section container" id="hanh-trinh" aria-labelledby="journey-title">
+      <div class="section-heading"><h2 id="journey-title">Hành trình của mình</h2><p>Học bằng cách tự tay làm.</p></div>
+      <ol class="journey"><li><h3>Quan sát</h3><p>Tìm một chủ đề nhỏ trong cuộc sống thường ngày.</p></li><li><h3>Chọn góc nhìn</h3><p>Thử bố cục gần, xa và những khoảng trống.</p></li><li><h3>Kể lại câu chuyện</h3><p>Chọn hình và viết vài dòng về điều mình nhìn thấy.</p></li></ol>
+    </section>
+    <!-- LIÊN HỆ: địa chỉ example.com chỉ là mẫu. Thay bằng địa chỉ phù hợp trước khi dùng. -->
+    <section class="contact container" id="lien-he" aria-labelledby="contact-title">
+      <div><p class="eyebrow">CÙNG CHIA SẺ Ý TƯỞNG</p><h2 id="contact-title">Bạn có một ý tưởng hay?</h2><p>Mình luôn vui khi được học hỏi và làm dự án cùng bạn.</p><p class="demo-note">Portfolio minh họa · Email mẫu</p></div>
+      <a class="button email" href="mailto:khanhlinh@example.com">khanhlinh@example.com</a>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-row"><p>© 2026 Khánh Linh · Một góc nhỏ, nhiều điều để khám phá.</p><a href="#dau-trang">Về đầu trang</a></div></footer>
+</body>
+</html>

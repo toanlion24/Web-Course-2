@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio mẫu của Bảo Nam: giới thiệu bản thân, kỹ năng, dự án và hành trình học tập. Mẫu HTML CSS cho học sinh.">
+  <meta name="theme-color" content="#f3f7ef">
+  <title>Bảo Nam | Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="dau-trang">
+  <a class="skip-link" href="#noi-dung">Chuyển đến nội dung chính</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Điều hướng chính">
+      <a class="brand" href="#dau-trang" aria-label="Bảo Nam — về đầu trang">nam & những mầm xanh</a>
+      <div class="nav-links"><a href="#gioi-thieu">Về mình</a><a href="#du-an">Dự án</a><a href="#lien-he">Liên hệ</a></div>
+    </nav>
+  </header>
+  <main id="noi-dung">
+    <!-- HERO: thay tên, câu giới thiệu và chân dung bằng nội dung của em. -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">NHẬT KÝ XANH CỦA BẢO NAM</p>
+        <h1 id="hero-title">Lớn lên cùng<br><em>những điều xanh.</em></h1>
+        <p class="intro">Mình thích cây cối, những thí nghiệm nhỏ và các ý tưởng giúp trường học xanh hơn mỗi ngày.</p>
+        <div class="actions"><a class="button" href="#du-an">Khám phá dự án</a><a class="button secondary" href="#gioi-thieu">Làm quen với mình</a></div>
+      </div>
+      <figure class="hero-art">
+        <div role="img" aria-label="Chậu cây xanh minh họa"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#dce9ce"/><circle cx="650" cy="118" r="63" fill="#f3cf73"/><path d="M0 440q140-130 310-42t490-70v272H0" fill="#9ec18a"/><path d="M0 530q270-180 800-52v122H0" fill="#659972"/><path d="M406 445V194" stroke="#315e43" stroke-width="12" stroke-linecap="round"/><path d="M402 300Q230 300 254 154q148 3 148 146m9 64Q577 360 556 212q-145-1-145 152" fill="#387b51"/><path d="m305 419 28 140h151l30-140Z" fill="#d58b62"/><path d="M293 419h231v28H293" fill="#b86f4f"/><path d="m278 187 125 113m134-56L414 361" stroke="#a0c68c" stroke-width="5"/></svg></div>
+        <figcaption>Bắt đầu từ một hạt mầm.</figcaption>
+      </figure>
+    </section>
+
+    <!-- GIỚI THIỆU: kể câu chuyện của chính em. -->
+    <section class="section about container" id="gioi-thieu" aria-labelledby="about-title">
+      <div><p class="eyebrow">MỘT CHÚT VỀ MÌNH</p><h2 id="about-title">Việc nhỏ hôm nay, thay đổi ngày mai.</h2></div>
+      <div><p>Chăm một chậu cây giúp mình học cách kiên nhẫn. Làm một dự án nhóm giúp mình hiểu sức mạnh của những hành động nhỏ. Mình ghi lại ở đây các thử nghiệm, hoạt động và điều học được trên hành trình sống xanh.</p><h3>Mình đang học & thực hành</h3><ul class="tags"><li>Quan sát khoa học</li><li>Chăm sóc cây</li><li>Thuyết trình</li><li>HTML & CSS</li></ul></div>
+    </section>
+    <!-- DỰ ÁN: details/summary mở nội dung bằng HTML, không cần JavaScript. -->
+    <section class="section container" id="du-an" aria-labelledby="work-title">
+      <div class="section-heading"><h2 id="work-title">Một vài dự án nhỏ</h2><p>Ý tưởng mẫu cho hành trình học tập</p></div>
+      <div class="projects">
+        <!-- Dự án 1: thay tiêu đề, mô tả và hình minh họa tại đây. -->
+        <article class="project">
+          <div class="project-art" role="img" aria-label="Minh họa cho Vườn nhỏ bên cửa sổ"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#dce9ce"/><circle cx="650" cy="118" r="63" fill="#f3cf73"/><path d="M0 440q140-130 310-42t490-70v272H0" fill="#9ec18a"/><path d="M0 530q270-180 800-52v122H0" fill="#659972"/><path d="M406 445V194" stroke="#315e43" stroke-width="12" stroke-linecap="round"/><path d="M402 300Q230 300 254 154q148 3 148 146m9 64Q577 360 556 212q-145-1-145 152" fill="#387b51"/><path d="m305 419 28 140h151l30-140Z" fill="#d58b62"/><path d="M293 419h231v28H293" fill="#b86f4f"/><path d="m278 187 125 113m134-56L414 361" stroke="#a0c68c" stroke-width="5"/></svg></div>
+          <div class="project-body">
+            <p class="category">NHẬT KÝ</p>
+            <h3>Vườn nhỏ bên cửa sổ</h3>
+            <p>Theo dõi một chậu cây từ lúc gieo hạt, ghi nhận ánh sáng, lượng nước và sự thay đổi.</p>
+            <details>
+              <summary>Xem ý tưởng thực hiện</summary>
+              <p><strong>Mục tiêu:</strong> Theo dõi một chậu cây từ lúc gieo hạt, ghi nhận ánh sáng, lượng nước và sự thay đổi.</p>
+              <p><strong>Cách làm:</strong> phác thảo bố cục trên giấy, viết nội dung bằng HTML, dùng CSS để chỉnh màu và thử lại trên điện thoại.</p>
+              <p><strong>Điều học được:</strong> Quan sát khoa học và cách trình bày một ý tưởng rõ ràng.</p>
+            </details>
+          </div>
+        </article>
+
+        <!-- Dự án 2: thay tiêu đề, mô tả và hình minh họa tại đây. -->
+        <article class="project">
+          <div class="project-art" role="img" aria-label="Minh họa cho Một tuần ít nhựa"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#dce9ce"/><ellipse cx="400" cy="505" rx="245" ry="24" fill="#15212b" opacity=".08"/><path d="M273 223h253l-30 274H305Z" fill="#fbfaf0" stroke="#356c50" stroke-width="7"/><path d="M331 226v-61a68 68 0 0 1 136 0v61" fill="none" stroke="#356c50" stroke-width="15"/><path d="M400 417q-99-8-73-105 97-11 73 105m5-50q-8-86 76-88 29 86-76 88" fill="#67965f"/><path d="M401 418v-70" stroke="#356c50" stroke-width="6"/><circle cx="629" cy="160" r="47" fill="#edc873"/><path d="m604 161 16 16 31-33" fill="none" stroke="#356c50" stroke-width="7"/></svg></div>
+          <div class="project-body">
+            <p class="category">HOẠT ĐỘNG</p>
+            <h3>Một tuần ít nhựa</h3>
+            <p>Bảng ý tưởng về các đồ dùng có thể tái sử dụng trong sinh hoạt hằng ngày ở lớp.</p>
+            <details>
+              <summary>Xem ý tưởng thực hiện</summary>
+              <p><strong>Mục tiêu:</strong> Bảng ý tưởng về các đồ dùng có thể tái sử dụng trong sinh hoạt hằng ngày ở lớp.</p>
+              <p><strong>Cách làm:</strong> phác thảo bố cục trên giấy, viết nội dung bằng HTML, dùng CSS để chỉnh màu và thử lại trên điện thoại.</p>
+              <p><strong>Điều học được:</strong> Chăm sóc cây và cách trình bày một ý tưởng rõ ràng.</p>
+            </details>
+          </div>
+        </article>
+
+        <!-- Dự án 3: thay tiêu đề, mô tả và hình minh họa tại đây. -->
+        <article class="project">
+          <div class="project-art" role="img" aria-label="Minh họa cho Góc xanh của lớp"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#dce9ce"/><circle cx="655" cy="110" r="55" fill="#f5c959"/><path d="M0 445q200-110 400 0t400 0v155H0" fill="#94bfa1"/><rect x="210" y="240" width="380" height="250" fill="#fff6d8"/><path d="m170 250 230-150 230 150" fill="#27634a"/><rect x="357" y="370" width="86" height="120" rx="40" fill="#597776"/><g fill="#eab477"><rect x="250" y="285" width="54" height="54"/><rect x="373" y="285" width="54" height="54"/><rect x="496" y="285" width="54" height="54"/></g><path d="M400 100V55h78v47h-78" fill="#ef8b72"/><path d="M0 517h800" stroke="#6a9875" stroke-width="5"/></svg></div>
+          <div class="project-body">
+            <p class="category">HTML · CSS</p>
+            <h3>Góc xanh của lớp</h3>
+            <p>Trang web giới thiệu kế hoạch chăm cây, phân công các nhóm và ghi lại hoạt động.</p>
+            <details>
+              <summary>Xem ý tưởng thực hiện</summary>
+              <p><strong>Mục tiêu:</strong> Trang web giới thiệu kế hoạch chăm cây, phân công các nhóm và ghi lại hoạt động.</p>
+              <p><strong>Cách làm:</strong> phác thảo bố cục trên giấy, viết nội dung bằng HTML, dùng CSS để chỉnh màu và thử lại trên điện thoại.</p>
+              <p><strong>Điều học được:</strong> Thuyết trình và cách trình bày một ý tưởng rõ ràng.</p>
+            </details>
+          </div>
+        </article></div>
+    </section>
+    <section class="section container" id="hanh-trinh" aria-labelledby="journey-title">
+      <div class="section-heading"><h2 id="journey-title">Từng bước, từng mầm xanh</h2><p>Học bằng cách tự tay làm.</p></div>
+      <ol class="journey"><li><h3>Đặt câu hỏi</h3><p>Điều gì có thể làm cho góc học tập xanh hơn?</p></li><li><h3>Thử từ việc nhỏ</h3><p>Gieo hạt, quan sát và ghi chép mỗi tuần.</p></li><li><h3>Rủ bạn cùng làm</h3><p>Chia sẻ cách làm và cùng chăm góc xanh của lớp.</p></li></ol>
+    </section>
+    <!-- LIÊN HỆ: địa chỉ example.com chỉ là mẫu. Thay bằng địa chỉ phù hợp trước khi dùng. -->
+    <section class="contact container" id="lien-he" aria-labelledby="contact-title">
+      <div><p class="eyebrow">CÙNG CHIA SẺ Ý TƯỞNG</p><h2 id="contact-title">Cùng gieo một ý tưởng xanh?</h2><p>Mình luôn vui khi được học hỏi và làm dự án cùng bạn.</p><p class="demo-note">Portfolio minh họa · Email mẫu</p></div>
+      <a class="button email" href="mailto:baonam@example.com">baonam@example.com</a>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-row"><p>© 2026 Bảo Nam · Một góc nhỏ, nhiều điều để khám phá.</p><a href="#dau-trang">Về đầu trang</a></div></footer>
+</body>
+</html>

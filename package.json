@@ -1,0 +1,10 @@
+{
+  "name": "portfolio-classroom",
+  "private": true,
+  "version": "1.0.0",
+  "description": "5 portfolio HTML/CSS dành cho học sinh cấp 2",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "check": "node tools/check.mjs"
+  }
+}

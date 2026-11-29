@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio mẫu của Minh Anh: giới thiệu bản thân, kỹ năng, dự án và hành trình học tập. Mẫu HTML CSS cho học sinh.">
+  <meta name="theme-color" content="#fffdf4">
+  <title>Minh Anh | Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="dau-trang">
+  <a class="skip-link" href="#noi-dung">Chuyển đến nội dung chính</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Điều hướng chính">
+      <a class="brand" href="#dau-trang" aria-label="Minh Anh — về đầu trang">MA / STUDIO</a>
+      <div class="nav-links"><a href="#gioi-thieu">Về mình</a><a href="#du-an">Dự án</a><a href="#lien-he">Liên hệ</a></div>
+    </nav>
+  </header>
+  <main id="noi-dung">
+    <!-- HERO: thay tên, câu giới thiệu và chân dung bằng nội dung của em. -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">MINH ANH — GÓC SÁNG TẠO</p>
+        <h1 id="hero-title">Ý tưởng nhỏ.<br><em>Sắc màu lớn!</em></h1>
+        <p class="intro">Mình thích vẽ, thích thử và thích làm mọi thứ theo cách thật nhiều màu sắc.</p>
+        <div class="actions"><a class="button" href="#du-an">Khám phá dự án</a><a class="button secondary" href="#gioi-thieu">Làm quen với mình</a></div>
+      </div>
+      <figure class="hero-art">
+        <div role="img" aria-label="Những hình khối và nhân vật nhiều màu"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#ffe15b"/><circle cx="268" cy="280" r="135" fill="#ff7b8f" stroke="#202020" stroke-width="5"/><rect x="400" y="203" width="220" height="250" rx="35" fill="#8997f3" stroke="#202020" stroke-width="5" transform="rotate(12 510 330)"/><path d="m430 82 13 42 45 2-36 27 12 42-35-26-36 26 14-42-36-27 44-2Z" fill="#ffe15b" stroke="#202020" stroke-width="4"/><g fill="#202020"><ellipse cx="224" cy="270" rx="10" ry="17"/><ellipse cx="302" cy="270" rx="10" ry="17"/><ellipse cx="476" cy="319" rx="10" ry="17"/><ellipse cx="548" cy="332" rx="10" ry="17"/></g><path d="M229 317q35 37 71-1M470 369q30 33 61 9" fill="none" stroke="#202020" stroke-width="5" stroke-linecap="round"/></svg></div>
+        <figcaption>Luôn có chỗ cho một ý tưởng mới.</figcaption>
+      </figure>
+    </section>
+
+    <!-- DỰ ÁN: details/summary mở nội dung bằng HTML, không cần JavaScript. -->
+    <section class="section container" id="du-an" aria-labelledby="work-title">
+      <div class="section-heading"><h2 id="work-title">Những thứ mình đã làm</h2><p>Ý tưởng mẫu cho hành trình học tập</p></div>
+      <div class="projects">
+        <!-- Dự án 1: thay tiêu đề, mô tả và hình minh họa tại đây. -->
+        <article class="project">
+          <div class="project-art" role="img" aria-label="Minh họa cho Ngày hội sáng tạo"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#ffe15b"/><rect x="195" y="65" width="410" height="475" fill="#ff6e85" stroke="#202020" stroke-width="5" transform="rotate(-5 400 300)"/><circle cx="365" cy="245" r="90" fill="#ffe15b" stroke="#202020" stroke-width="5"/><path d="m430 275 120 180H310Z" fill="#5666c6" stroke="#202020" stroke-width="5"/><path d="M275 125h250m-250 31h160M270 482h115" stroke="#202020" stroke-width="12"/><path d="m622 100 12 35 37 2-29 23 9 35-29-21-30 21 11-35-29-23 37-2Z" fill="#ffe15b" stroke="#202020" stroke-width="4"/></svg></div>
+          <div class="project-body">
+            <p class="category">POSTER</p>
+            <h3>Ngày hội sáng tạo</h3>
+            <p>Bộ poster ngày hội của lớp với hình khối đơn giản và những gam màu vui nhộn.</p>
+            <details>
+              <summary>Xem ý tưởng thực hiện</summary>
+              <p><strong>Mục tiêu:</strong> Bộ poster ngày hội của lớp với hình khối đơn giản và những gam màu vui nhộn.</p>
+              <p><strong>Cách làm:</strong> phác thảo bố cục trên giấy, viết nội dung bằng HTML, dùng CSS để chỉnh màu và thử lại trên điện thoại.</p>
+              <p><strong>Điều học được:</strong> Phối màu và cách trình bày một ý tưởng rõ ràng.</p>
+            </details>
+          </div>
+        </article>
+
+        <!-- Dự án 2: thay tiêu đề, mô tả và hình minh họa tại đây. -->
+        <article class="project">
+          <div class="project-art" role="img" aria-label="Minh họa cho Bảng cảm xúc"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#ffe15b"/><circle cx="268" cy="280" r="135" fill="#ff7b8f" stroke="#202020" stroke-width="5"/><rect x="400" y="203" width="220" height="250" rx="35" fill="#8997f3" stroke="#202020" stroke-width="5" transform="rotate(12 510 330)"/><path d="m430 82 13 42 45 2-36 27 12 42-35-26-36 26 14-42-36-27 44-2Z" fill="#ffe15b" stroke="#202020" stroke-width="4"/><g fill="#202020"><ellipse cx="224" cy="270" rx="10" ry="17"/><ellipse cx="302" cy="270" rx="10" ry="17"/><ellipse cx="476" cy="319" rx="10" ry="17"/><ellipse cx="548" cy="332" rx="10" ry="17"/></g><path d="M229 317q35 37 71-1M470 369q30 33 61 9" fill="none" stroke="#202020" stroke-width="5" stroke-linecap="round"/></svg></div>
+          <div class="project-body">
+            <p class="category">MINH HỌA</p>
+            <h3>Bảng cảm xúc</h3>
+            <p>Những nhân vật nhỏ thể hiện niềm vui, sự tò mò và lòng can đảm thử điều mới.</p>
+            <details>
+              <summary>Xem ý tưởng thực hiện</summary>
+              <p><strong>Mục tiêu:</strong> Những nhân vật nhỏ thể hiện niềm vui, sự tò mò và lòng can đảm thử điều mới.</p>
+              <p><strong>Cách làm:</strong> phác thảo bố cục trên giấy, viết nội dung bằng HTML, dùng CSS để chỉnh màu và thử lại trên điện thoại.</p>
+              <p><strong>Điều học được:</strong> Vẽ minh họa và cách trình bày một ý tưởng rõ ràng.</p>
+            </details>
+          </div>
+        </article>
+
+        <!-- Dự án 3: thay tiêu đề, mô tả và hình minh họa tại đây. -->
+        <article class="project">
+          <div class="project-art" role="img" aria-label="Minh họa cho Câu lạc bộ sắc màu"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#ffe15b"/><rect x="120" y="100" width="560" height="400" rx="12" fill="#fff" stroke="#202020" stroke-width="5"/><path d="M120 160h560" stroke="#202020" stroke-width="4"/><circle cx="151" cy="132" r="7" fill="#ff7b8f"/><circle cx="179" cy="132" r="7" fill="#ffe15b"/><rect x="160" y="202" width="200" height="250" rx="95" fill="#8997f3"/><path d="m175 430 85-160 85 160" fill="#ffe15b"/><path d="M405 222h215m-215 32h160m-160 82h215m-215 30h180" stroke="#202020" stroke-width="12"/><rect x="405" y="412" width="125" height="36" rx="18" fill="#ff7b8f"/></svg></div>
+          <div class="project-body">
+            <p class="category">HTML · CSS</p>
+            <h3>Câu lạc bộ sắc màu</h3>
+            <p>Trang giới thiệu câu lạc bộ mỹ thuật với lịch hoạt động và các sản phẩm của thành viên.</p>
+            <details>
+              <summary>Xem ý tưởng thực hiện</summary>
+              <p><strong>Mục tiêu:</strong> Trang giới thiệu câu lạc bộ mỹ thuật với lịch hoạt động và các sản phẩm của thành viên.</p>
+              <p><strong>Cách làm:</strong> phác thảo bố cục trên giấy, viết nội dung bằng HTML, dùng CSS để chỉnh màu và thử lại trên điện thoại.</p>
+              <p><strong>Điều học được:</strong> Typography và cách trình bày một ý tưởng rõ ràng.</p>
+            </details>
+          </div>
+        </article></div>
+    </section>
+    <!-- GIỚI THIỆU: kể câu chuyện của chính em. -->
+    <section class="section about container" id="gioi-thieu" aria-labelledby="about-title">
+      <div><p class="eyebrow">MỘT CHÚT VỀ MÌNH</p><h2 id="about-title">Thích thử. Thích sai. Thích làm lại.</h2></div>
+      <div><p>Một cuốn sổ phác thảo, vài cây bút màu và rất nhiều câu hỏi “nếu như…”. Đó là cách mình bắt đầu mỗi dự án. Mình đang học cách kết hợp hình khối, chữ và màu để kể những câu chuyện của riêng mình.</p><h3>Mình đang học & thực hành</h3><ul class="tags"><li>Phối màu</li><li>Vẽ minh họa</li><li>Typography</li><li>HTML & CSS</li></ul></div>
+    </section>
+    <section class="section container" id="hanh-trinh" aria-labelledby="journey-title">
+      <div class="section-heading"><h2 id="journey-title">Hành trình của mình</h2><p>Học bằng cách tự tay làm.</p></div>
+      <ol class="journey"><li><h3>Nhặt nhạnh ý tưởng</h3><p>Ghi lại những màu sắc và câu chuyện quanh mình.</p></li><li><h3>Phác thảo thật nhiều</h3><p>Vẽ ít nhất ba cách thể hiện cho mỗi ý tưởng.</p></li><li><h3>Biến thành sản phẩm</h3><p>Chọn một phương án, hoàn thiện và chia sẻ.</p></li></ol>
+    </section>
+    <!-- LIÊN HỆ: địa chỉ example.com chỉ là mẫu. Thay bằng địa chỉ phù hợp trước khi dùng. -->
+    <section class="contact container" id="lien-he" aria-labelledby="contact-title">
+      <div><p class="eyebrow">CÙNG CHIA SẺ Ý TƯỞNG</p><h2 id="contact-title">Bạn có một ý tưởng hay?</h2><p>Mình luôn vui khi được học hỏi và làm dự án cùng bạn.</p><p class="demo-note">Portfolio minh họa · Email mẫu</p></div>
+      <a class="button email" href="mailto:minhanh@example.com">minhanh@example.com</a>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-row"><p>© 2026 Minh Anh · Một góc nhỏ, nhiều điều để khám phá.</p><a href="#dau-trang">Về đầu trang</a></div></footer>
+</body>
+</html>
